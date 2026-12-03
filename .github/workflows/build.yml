@@ -162,8 +162,6 @@ jobs:
           python3 scripts/tests/project_license_test.py
           python3 scripts/tests/permission_only_license_test.py
           python3 scripts/tests/third_party_source_test.py
-
-        run: |
           python3 scripts/tests/mpv_asset_staging_contract_test.py
 
       - name: Generate build metadata
