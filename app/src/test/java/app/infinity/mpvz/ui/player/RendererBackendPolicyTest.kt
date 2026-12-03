@@ -10,7 +10,7 @@ import org.junit.Test
 
 class RendererBackendPolicyTest {
   @Test
-  fun 32BitProcessNeverUsesGpuNextOrFrameInterpolation() {
+  fun bit32ProcessNeverUsesGpuNextOrFrameInterpolation() {
     assertEquals(
       false,
       RendererBackendPolicy.shouldUseGpuNext(
@@ -29,7 +29,7 @@ class RendererBackendPolicyTest {
   }
 
   @Test
-  fun 64BitProcessPreservesOptInAdvancedRenderer() {
+  fun bit64ProcessPreservesOptInAdvancedRenderer() {
     assertEquals(
       true,
       RendererBackendPolicy.shouldUseGpuNext(
