@@ -1,10 +1,10 @@
-# AmirrezaMPV Next-Version License
+# Mpv∞ Next-Version License
 
 ## Scope and prior releases
 
 This scope statement is repository-specific context and does not modify the PolyForm terms below.
 
-For the unreleased next version, this license applies only to **AmirrezaMPV Covered Code**: original AmirrezaMPV code and modifications controlled by ZHINFINITY, plus mpvRx-derived portions for which the relevant rights holders have authorized use and relicensing for this version. In source files, `SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0` identifies Covered Code.
+For the unreleased next version, this license applies only to **Mpv∞ Covered Code**: original Mpv∞ code and modifications controlled by ZHINFINITY, plus mpvRx-derived portions for which the relevant rights holders have authorized use and relicensing for this version. In source files, `SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0` identifies Covered Code.
 
 This license does **not** cover third-party code, libraries, dependencies, generated or bundled assets, or any material carrying a separate copyright or license notice. Those materials remain under their own terms. In particular, MIT-, BSD-, and Apache-licensed components remain independently reusable under their original licenses, subject to those licenses' conditions and notice requirements. Nothing here claims ownership of, changes, or restricts the rights granted in those components. Preserve and comply with the notices and license texts in `THIRD_PARTY_LICENSES/` and in component-specific directories.
 
@@ -12,7 +12,7 @@ This change applies prospectively to the unreleased next version only. It does n
 
 The PolyForm terms below permit only the purposes allowed by that license. Any use of Covered Code outside those permitted purposes requires separate permission from the applicable rights holder.
 
-Required Notice: Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
+Required Notice: Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
 
 ---
 

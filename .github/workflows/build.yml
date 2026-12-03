@@ -83,12 +83,14 @@ jobs:
           set -euo pipefail
           test "$(git -C vulkan-headers rev-parse HEAD)" = "a4f8ada9f4f97c45b8c89c57997be9cebaae65d2"
           test "$(awk '/^#define VK_HEADER_VERSION / { print $3 }' vulkan-headers/include/vulkan/vulkan_core.h)" = "328"
-          test -e /usr/lib/x86-linux-gnu/libvulkan.so
+          vulkan_loader="$(find /usr/lib /lib -name libvulkan.so -print -quit)"
+          test -n "$vulkan_loader"
+          vulkan_libdir="$(dirname "$vulkan_loader")"
           mkdir -p "$RUNNER_TEMP/vulkan-sdk/lib/pkgconfig"
           cat > "$RUNNER_TEMP/vulkan-sdk/lib/pkgconfig/vulkan.pc" <<EOF
           prefix=/usr
           includedir=$GITHUB_WORKSPACE/vulkan-headers/include
-          libdir=/usr/lib/x86-linux-gnu
+          libdir=$vulkan_libdir
           Name: Vulkan
           Description: Pinned Vulkan 1.4.328 headers with the system loader
           Version: 1.4.328
