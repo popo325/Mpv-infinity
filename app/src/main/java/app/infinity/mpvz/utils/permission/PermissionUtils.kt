@@ -286,7 +286,17 @@ object PermissionUtils {
         for (video in videos) {
           try {
             val file = File(video.path)
-            if (file.exists() && file.delete()) {
+            // MediaStore-backed items must be deleted through their content URI on
+            // Android 10+, because the DATA path can be readable but not writable.
+            val deletedFromMediaStore =
+              if (video.uri.scheme == "content") {
+                runCatching {
+                  context.contentResolver.delete(video.uri, null, null) > 0
+                }.getOrDefault(false)
+              } else {
+                false
+              }
+            if (deletedFromMediaStore || (file.exists() && file.delete())) {
               deleted++
               deletedPaths += video.path
               RecentlyPlayedOps.onVideoDeleted(video.path)

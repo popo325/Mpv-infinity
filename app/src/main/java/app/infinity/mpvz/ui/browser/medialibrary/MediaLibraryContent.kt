@@ -193,12 +193,10 @@ fun MediaLibraryContent(forceAudio: Boolean = false) {
       items = filteredVideosWithInfo.map { it.video },
       getId = { it.path.hashCode().toLong() },
       onDeleteItems = { items, _ ->
-        coroutineScope.launch { viewModel.deleteVideos(items) }
-        Pair(items.size, 0)
+        viewModel.deleteVideos(items)
       },
       onRenameItem = { video, newName ->
-        coroutineScope.launch { viewModel.renameVideo(video, newName) }
-        Result.success(Unit)
+        viewModel.renameVideo(video, newName)
       },
       onOperationComplete = { viewModel.refresh() },
     )
