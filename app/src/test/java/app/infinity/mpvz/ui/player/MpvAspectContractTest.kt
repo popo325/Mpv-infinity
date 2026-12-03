@@ -217,11 +217,11 @@ class MpvAspectContractTest {
     assertFalse(mpvView.contains("PlaybackSession.setOptionString(\"demuxer-max-bytes\", \"64MiB\")"))
   }
 
-  @Test fun nativeEngineKeepsThirtySecondsOfBufferForOnlineStreams() {
+  @Test fun nativeEngineKeepsBoundedNetworkBufferFor32BitDevices() {
     val engine = source("ui/player/NativeMedia3Engine.kt")
 
-    assertTrue(engine.contains("30_000"))
-    assertTrue(engine.contains("180_000"))
+    assertTrue(engine.contains("15_000"))
+    assertTrue(engine.contains("90_000"))
     assertFalse(engine.contains("10_000,\n          120_000"))
   }
 
