@@ -2,7 +2,7 @@
 
 ## Owner-approved source policy; first tagged release v2.2.0
 
-The [Mpv∞ Permission-Only Terms 1.0](LICENSE) are the licence offer for
+The [AmirrezaMPV Permission-Only Terms 1.0](LICENSE) are the licence offer for
 all project material in the covered source snapshot and upcoming release that ZHINFINITY owns or has express
 authority to offer under those exact terms. **This includes carried-forward,
 unchanged user-owned frame-interpolation code and feature updates; it is not
@@ -93,7 +93,7 @@ location, contributor identity, or existing SPDX header.
 | mpvRx / mpvEx / mpv-android lineage and other contributors' code | Keep applicable upstream/contributor terms. Including any portion in a separate custom offer requires documented express authority for those exact portions and these terms; prior PolyForm consent or a library replacement is not sufficient evidence. No such complete authorization register is established by this PR. |
 | Contributor/agent-labelled history | Commit author names do not establish copyright assignments or the provenance of generated/copied material. Confirm human contributions, upstream sources, and actual authority; do not claim unknown material. |
 | MPV/libmpv, libplacebo, libbluray, libudfread, FFmpeg | Not relicensed. See `app/src/main/assets/mpv/licenses/`, `app/src/main/assets/ffmpeg/FFMPEG-LICENSE.md`, `THIRD_PARTY_LICENSES/`, and [THIRD_PARTY_SOURCE.md](THIRD_PARTY_SOURCE.md). Preserve component-specific LGPL versions and required debugging, source, replacement, and relink rights/materials. |
-| Media3, AndroidX and native decoder module | Not relicensed. See `media3-decoder-ffmpeg/LICENSE`, `media3-decoder-ffmpeg/NOTICE`, `app/src/main/assets/licenses/media3/`, and each dependency's own terms. |
+| Media3 and AndroidX dependencies | Not relicensed. See `app/src/main/assets/licenses/media3/` and each dependency's own terms. |
 | QuickJS, QuickJS-KT, Mbed TLS, wrappers and imported native code | Not relicensed. Retain component notices, including `app/src/main/cpp/third_party/quickjs/LICENSE`, `app/src/main/cpp/mpvflow/mediacodec-vulkan/LICENSE.LGPL`, and MPV licence assets. |
 | Python, yt-dlp, fonts, Noto, Mozilla CA data, Anime4K/HDR shaders and bundled assets | Not blanket-covered. Retain their runtime, PSF, OFL, MPL, and independent upstream notices in component paths and packaged assets. |
 | Maven/JitPack and transitive dependencies | Not relicensed. A complete release-specific dependency/notice inventory remains to be verified. |
@@ -114,7 +114,7 @@ or blanket upstream approval is asserted here.
    upstream/contributor permissions or assignments. Leave unresolved material
    under its applicable existing terms rather than asserting new authority.
 3. Preserve implementation and all notices in this PR. Verify with one command:
-   `git diff --exit-code 7015805f6831cbf8a9fc2e6d5dd5c70af209b638 -- app subtitle-libass media3-decoder-ffmpeg THIRD_PARTY_LICENSES THIRD_PARTY_SOURCE.md HISTORICAL-LICENSE-AGPL-3.0-or-later.txt`.
+   `git diff --exit-code 7015805f6831cbf8a9fc2e6d5dd5c70af209b638 -- app subtitle-libass THIRD_PARTY_LICENSES THIRD_PARTY_SOURCE.md HISTORICAL-LICENSE-AGPL-3.0-or-later.txt`.
 4. For any binary distribution, verify packaged notices, corresponding LGPL
    source, modifications, build instructions, and any required relinkable
    application materials. The standalone FFmpeg helper's exact source/build

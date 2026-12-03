@@ -9,15 +9,12 @@ MPV_COMMIT="f5bcfb195412e0ca733eac2e850879cd3b1ded18"
 LIBPLACEBO_COMMIT="0d043c7f6f79cd3687c023454bdacbe615e4d96f"
 DAV1D_COMMIT="aa09a630ef57ee7d9482ffb7ef355a903dbb5302"
 LIBASS_COMMIT="b2fe9d8770678a7b5271387d38c20657ebf3429a"
-DEFAULT_ABIS="arm64-v8a,armeabi-v7a,x86,x86_64"
+DEFAULT_ABIS="armeabi-v7a"
 ABIS="${MPV_LGPL_ABIS:-$DEFAULT_ABIS}"
 IFS=',' read -r -a ABI_LIST <<< "$ABIS"
 ARCHES=()
 declare -A ABI_TO_ARCH=(
-  ["arm64-v8a"]="arm64"
   ["armeabi-v7a"]="armv7l"
-  ["x86"]="x86"
-  ["x86_64"]="x86_64"
 )
 declare -A SEEN_ABIS=()
 for abi in "${ABI_LIST[@]}"; do
@@ -215,13 +212,9 @@ old_ci_arches = (
     '\tarmv7l\n'
     '\tarm64\n'
     ')\n'
-    '[ "$ENABLE_X86_ARCH" = "true" ] && ci_build_arches+=(\n'
-    '\tx86\n'
-    '\tx86_64\n'
-    ')\n'
 )
 new_ci_arches = (
-    'read -r -a ci_build_arches <<< "${MPV_LGPL_ARCHES:-armv7l arm64 x86 x86_64}"\n'
+    'read -r -a ci_build_arches <<< "${MPV_LGPL_ARCHES:-armv7l}"\n'
 )
 ci = replace_once(ci_path, ci, old_ci_arches, new_ci_arches)
 ci_path.write_text(ci)
@@ -271,8 +264,9 @@ download = replace_once(download_path, download, rubberband_block, '')
 download_path.write_text(download)
 
 config = config_path.read_text()
-if 'ENABLE_X86_ARCH=true\n' not in config:
-    raise SystemExit(f"The source profile no longer builds x86 ABIs: {config_path}")
+if 'ENABLE_X86_ARCH=true\n' in config:
+    config = config.replace('ENABLE_X86_ARCH=true\n', 'ENABLE_X86_ARCH=false\n')
+    config_path.write_text(config)
 
 ffmpeg = ffmpeg_path.read_text()
 ffmpeg = replace_once(

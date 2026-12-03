@@ -29,7 +29,7 @@ class ReferenceUiRollbackContractTest {
       // Build 1910 smoothness: chapter index via derivedStateOf so position ticks do not recompose the whole overlay.
       // Auto-hide follow-up: loading does not pin controls; seekbar and button rows share one visibility transition.
       // Center transport hides during buffering, matching v2.2.2 and MPV-RX without hiding other control groups.
-      // Mpv-infinity aspect-recovery follow-up: decoder changes can retry the remembered failed video track.
+      // AmirrezaMPV aspect-recovery follow-up: decoder changes can retry the remembered failed video track.
       // Local playback follow-up: suppress local-startup false buffering until the first frame while retaining remote cache stalls.
       // Native follow-up: loading-ahead does not show a buffering spinner while Media3 is playing.
       "app/src/main/java/app/infinity/mpvz/ui/player/controls/PlayerControls.kt" to "abb8eae51dda0bb0bab5fb53f69a73d440c147f81e29c053272ca24bf7666fdf" /* Badge size and mpv named-color parser updates; translated overlay removed with the old cue translator */,

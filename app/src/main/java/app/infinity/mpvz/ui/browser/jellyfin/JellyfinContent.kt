@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -1374,7 +1374,7 @@ private fun EmptyServersView(onAddClick: () -> Unit) {
     )
     Spacer(modifier = Modifier.height(8.dp))
     Text(
-      text = "Stream your media library directly with Mpv∞ hardware acceleration and zero transcoding.",
+      text = "Stream your media library directly with AmirrezaMPV hardware acceleration and zero transcoding.",
       style = MaterialTheme.typography.bodyMedium,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
       textAlign = TextAlign.Center,

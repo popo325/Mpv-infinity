@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -291,7 +291,7 @@ object AboutScreen : Screen {
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(12.dp))
                     .clickable {
-                      SafeClipboard.copyPlainText(context, "Mpv∞_device_info", collectDeviceInfo())
+                      SafeClipboard.copyPlainText(context, "AmirrezaMPV_device_info", collectDeviceInfo())
                     }
                     // Keep glyphs clear of the 12dp ripple clip's corners (the last line's
                     // first letter was cut by the bottom-left curve).
@@ -355,7 +355,7 @@ object AboutScreen : Screen {
             Spacer(Modifier.height(10.dp))
             Text(
               text =
-                "Support the work of ZHINFINITY on Mpv∞.",
+                "Support the work of ZHINFINITY on AmirrezaMPV.",
               style = MaterialTheme.typography.bodyMedium,
               color = cs.onSurfaceVariant,
             )
@@ -372,7 +372,7 @@ object AboutScreen : Screen {
                     .clickable {
                       SafeClipboard.copyPlainText(
                         context = context,
-                        label = "Mpv∞_support_link",
+                        label = "AmirrezaMPV_support_link",
                         text = "zhjjk001-1@oksbi",
                         showToast = false,
                       )
@@ -1056,14 +1056,14 @@ private val OPEN_SOURCE_LIBRARIES =
     ),
     OpenSourceLibrary(
       name = "Pinned FFmpeg (MPVFlow runtime)",
-      artifact = "release-9.1-pinned commit f2c5162b7c4b3e8835de270ff78cecc524decad1 in the experimental arm64 runtime",
+      artifact = "release-9.1-pinned commit f2c5162b7c4b3e8835de270ff78cecc524decad1 in the experimental armeabi-v7a runtime",
       descriptionRes = R.string.oss_ffmpeg_mpv_runtime_description,
       license = "LGPL-3.0-or-later",
       url = "https://github.com/FongMi/FFmpeg/commit/f2c5162b7c4b3e8835de270ff78cecc524decad1",
     ),
     OpenSourceLibrary(
       name = "FFmpeg tools",
-      artifact = "app/src/main/jniLibs/arm64-v8a/libffmpeg_exec.so, libffprobe_exec.so",
+      artifact = "app/src/main/jniLibs/armeabi-v7a/libffmpeg_exec.so, libffprobe_exec.so",
       descriptionRes = R.string.oss_ffmpeg_cli_description,
       license = "LGPL-2.1-or-later",
       url = "https://github.com/hzw1199/Android-FFmpeg-Prebuilt",

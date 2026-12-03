@@ -1,5 +1,5 @@
 /* Copyright (c) 2026 ZHINFINITY. See LICENSE for project-specific terms.
- * Independently implemented for Mpv Infinity; no third-party glass source is included.
+ * Independently implemented for AmirrezaMPV; no third-party glass source is included.
  */
 package app.infinity.mpvz.ui.theme
 

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -24,7 +24,7 @@ object VulkanCapabilities {
   /** Returns whether this APK and the device can both use mpv's Vulkan renderer. */
   fun isAvailable(context: Context): Boolean = isBackendIncluded && isDeviceSupported(context)
 
-  /** Returns whether the device meets Mpv∞'s Vulkan renderer requirements. */
+  /** Returns whether the device meets AmirrezaMPV's Vulkan renderer requirements. */
   fun isDeviceSupported(context: Context): Boolean {
     try {
       if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {

@@ -149,7 +149,7 @@ Mpv ∞ — polish after 2.2.0
 
 ## 2.1.0 - Playback, Streaming, Libraries & Custom Themes
 
-Mpv∞ 2.1.0 brings the major playback, streaming, media-library, subtitle, and custom-theme work now available on the stable branch.
+AmirrezaMPV 2.1.0 brings the major playback, streaming, media-library, subtitle, and custom-theme work now available on the stable branch.
 
 ### 🎬 Playback engines
 
@@ -194,7 +194,7 @@ Mpv∞ 2.1.0 brings the major playback, streaming, media-library, subtitle, and 
 
 ## 2.0.0 - Native Streaming, Authenticated Downloads & Playback Expansion
 
-Mpv∞ 2.0.0 is a major release containing the complete feature, improvement, and reliability work added after v1.0.9.
+AmirrezaMPV 2.0.0 is a major release containing the complete feature, improvement, and reliability work added after v1.0.9.
 
 ### 🎬 Native Stream catalog and browsing
 
@@ -313,7 +313,7 @@ Mpv∞ 2.0.0 is a major release containing the complete feature, improvement, an
 ## 2.5.0 - Frame Review, Auto Crop & Library Performance
 
 > [!IMPORTANT]
-> **Project hiatus:** Following version 2.5.0, Mpv∞ development will be paused until further notice.
+> **Project hiatus:** Following version 2.5.0, AmirrezaMPV development will be paused until further notice.
 
 ### 🎬 Frame Review, Seeking & Playback
 - **Frame-Level Review**: Added a full-player Frame Review mode with horizontal frame swipes, previous/next-frame controls, precise frame and millisecond readouts, snapshots with optional subtitles, and a transparent responsive layout.
@@ -337,7 +337,7 @@ Mpv∞ 2.0.0 is a major release containing the complete feature, improvement, an
 ### 🎛️ Player Controls, PiP & Navigation
 - **Onboarding Never Blocks the App**: "Get started" now always enters the app, even when permissions were skipped — the finish page lists any missing permissions in an amber warning instead of the quick-tour toggle, and screens that need storage show a compact in-place "Grant access" prompt.
 - **Search Bar Respects the Status Bar**: The inline search bar (folders, videos, music, playlists, network, Jellyfin) no longer renders under the status bar and camera cutout — the system-inset padding lost in the Material search migration is back.
-- **Streaming Link Handling Toggle**: New "Open streaming site links" switch in player settings controls whether Mpv∞ registers for YouTube, Vimeo, Twitch, Odysee, and Bilibili links — turn it off and those links go straight to their own apps while direct media URLs keep working.
+- **Streaming Link Handling Toggle**: New "Open streaming site links" switch in player settings controls whether AmirrezaMPV registers for YouTube, Vimeo, Twitch, Odysee, and Bilibili links — turn it off and those links go straight to their own apps while direct media URLs keep working.
 - **Correct First Playlist Entry**: Opening any video other than the first from a folder no longer shows the opened video's name on the playlist sheet's first row — stale launch metadata from the temporary one-item queue is now cleared before the folder playlist is published.
 - **Right-Edge Action Panel**: Added a bare right-edge pull handle that opens the complete player action set in the app's movable `DraggablePanel`.
 - **Consistent Action Tiles**: Player actions use a responsive three-column tile layout with normalized icon sizes, no nested circular backgrounds, dynamic colors, and full-tile indicators for active settings such as Background Playback, HDR, Ambient, Repeat, Shuffle, transforms, speed, and zoom.
@@ -451,8 +451,8 @@ Mpv∞ 2.0.0 is a major release containing the complete feature, improvement, an
 - **Dedicated Subtitle Preferences**: Added a focused subtitle section to Settings so subtitle controls are easier to find and manage.
 
 ### 🍿 Jellyfin & Seerr
-- **Built-In Seerr Requests**: Integrated Seerr with Jellyfin so movies and series can be discovered and requested inside Mpv∞, with refined discovery cards and live request-status updates.
-- **Jellyfin Music in the Mpv∞ Player**: Jellyfin audio now uses the full music-player experience, with a redesigned Music section, complete album queues, swipeable tabs, home playlists, favorites, and synchronized favorite state.
+- **Built-In Seerr Requests**: Integrated Seerr with Jellyfin so movies and series can be discovered and requested inside AmirrezaMPV, with refined discovery cards and live request-status updates.
+- **Jellyfin Music in the AmirrezaMPV Player**: Jellyfin audio now uses the full music-player experience, with a redesigned Music section, complete album queues, swipeable tabs, home playlists, favorites, and synchronized favorite state.
 - **Faster Jellyfin Actions**: Added direct quick play, YouTube trailers, improved resume actions, and a browser FAB that closes predictably, follows scrolling, and blocks accidental tab gestures while open.
 - **Richer Library Browsing**: Moved libraries ahead of Continue Watching, redesigned list and episode layouts, improved season selection, and fixed tablet mini-player overlap.
 - **Jellyfin Stability**: Fixed authentication persistence, music queue resolution, cover-art loading, local artwork handling, bitmap crashes, and incorrect album playback.
@@ -688,7 +688,7 @@ Mpv∞ 2.0.0 is a major release containing the complete feature, improvement, an
 - **Tablet Responsiveness**: Improved Secure Folder UI for tablet and foldable devices.
 
 ### 🏷️ Branding, Licensing & Cleanup
-- **App Rename**: The app is now branded **Mpv∞** (renamed from "MpvInfinity") across UI, docs, and metadata.
+- **App Rename**: The app is now branded **AmirrezaMPV** (renamed from "MpvInfinity") across UI, docs, and metadata.
 - **New License**: Relicensed to **CC BY-NC 4.0** with license headers applied across the codebase.
 - **Acknowledgements**: Added credit for MpvRex and Pixel Player (UI and thumbnail pipeline inspiration) and AFinity.
 - **Code Quality**: Added ktlint formatting enforcement and fixed AAPT resource and Kotlin compiler warnings.
@@ -817,7 +817,7 @@ Mpv∞ 2.0.0 is a major release containing the complete feature, improvement, an
 ### 🌐 Network & External Playback
 - **WebDAV PROPFIND fix**: Connection checks now use a depth-zero `PROPFIND` request instead of Sardine's `HEAD`-based `exists()` call, making it work with servers like FileBrowser Quantum that reject `HEAD` on DAV collections.
 - **WebDAV trailing slash**: Collection URLs consistently keep a trailing slash during validation and browsing.
-- **External-player discovery**: Added a MIME-only intent filter so external-player pickers can find Mpv∞ before attaching the final video or audio URI.
+- **External-player discovery**: Added a MIME-only intent filter so external-player pickers can find AmirrezaMPV before attaching the final video or audio URI.
 - **More protocol support**: Added `gopher://`, `sctp://`, and `data://` to network stream detection and intent filters.
 - **Stream compatibility improved**: Better handling of edge-case media streams and improved browsing reliability.
 

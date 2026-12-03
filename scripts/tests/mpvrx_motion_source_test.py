@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the exact Pinned source and 480px integration used by Mpv-infinity."""
+"""Verify the exact Pinned source and 480px integration used by AmirrezaMPV."""
 from __future__ import annotations
 
 import argparse
@@ -24,9 +24,9 @@ def main() -> None:
     try:
         antialias_patched = verify_mpv_source(args.mpv_dir)
     except (OSError, ValueError) as exc:
-        parser.exit(1, f"Mpv-infinity Pinned source verification failed: {exc}\n")
+        parser.exit(1, f"AmirrezaMPV Pinned source verification failed: {exc}\n")
     if args.require_analysis_downsample_aa and not antialias_patched:
-        parser.exit(1, "Mpv-infinity motion-analysis downsample antialias patch is required but missing\n")
+        parser.exit(1, "AmirrezaMPV motion-analysis downsample antialias patch is required but missing\n")
     if args.require_paired_color_mask:
         motion = (args.mpv_dir.resolve() / "video/out/gpu_next/motion.c").read_text(encoding="utf-8")
         if not has_paired_color_mask(motion):
@@ -37,7 +37,7 @@ def main() -> None:
     suffix = " with bounded analysis-downsample antialiasing" if antialias_patched else ""
     if args.require_paired_color_mask:
         suffix += " and active paired-color mismatch mask"
-    print(f"Mpv-infinity Pinned motion source {MPV_REVISION}{suffix} and 480px integration verified")
+    print(f"AmirrezaMPV Pinned motion source {MPV_REVISION}{suffix} and 480px integration verified")
 
 
 if __name__ == "__main__":

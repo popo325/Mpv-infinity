@@ -36,7 +36,7 @@ def main() -> None:
 
     terms = text("LICENSE")
     for required in (
-        "# Mpv∞ Permission-Only Terms 1.0",
+        "# AmirrezaMPV Permission-Only Terms 1.0",
         "all copyrightable project code",
         "owns or has express authority",
         "frame-interpolation code and feature updates carried forward unchanged",
@@ -93,7 +93,6 @@ def main() -> None:
         "THIRD_PARTY_SOURCE.md", "THIRD_PARTY_LICENSES",
         "app/src/main/assets/mpv/licenses",
         "app/src/main/assets/licenses/third-party-runtime",
-        "media3-decoder-ffmpeg/LICENSE", "media3-decoder-ffmpeg/NOTICE",
         "app/src/main/cpp/third_party/quickjs/LICENSE",
         "app/src/main/cpp/mpvflow/mediacodec-vulkan/LICENSE.LGPL",
     ):

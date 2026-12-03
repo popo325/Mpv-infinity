@@ -11,16 +11,17 @@ val localProperties =
   }
 
 val targetAbiProp = project.findProperty("targetAbi")?.toString() ?: localProperties.getProperty("targetAbi")
-val enableX86 = project.findProperty("enableX86") != "false"
-val requestedMpvFlowMpvRuntime = project.findProperty("mpvFlowMpvBuild")?.toString() == "true"
-val x86Abis = if (enableX86) listOf("x86", "x86_64") else emptyList()
+val supported32BitAbis = setOf("armeabi-v7a")
 val activeAbis =
   if (!targetAbiProp.isNullOrBlank()) {
     targetAbiProp.split(",").map { it.trim() }
   } else {
-    listOf("arm64-v8a", "armeabi-v7a") + x86Abis
+    listOf("armeabi-v7a")
   }
-val includeMpvFlowMpvRuntime = requestedMpvFlowMpvRuntime && activeAbis == listOf("arm64-v8a")
+require(activeAbis.isNotEmpty() && activeAbis.all { it in supported32BitAbis }) {
+  "Only 32-bit Android ABIs are supported by this build: ${supported32BitAbis.joinToString()}; requested=$activeAbis"
+}
+val includeMpvFlowMpvRuntime = false
 val universalOnlyDistributions = setOf("noVulkan")
 val releaseVersionCode = 265
 val versionCodeBandSize = 10_000
@@ -148,7 +149,7 @@ android {
       buildConfigField("boolean", "IS_PREVIEW_BUILD", "false")
       applicationIdSuffix = ".debug"
       versionNameSuffix = "-${getCommitCount()}"
-      resValue("string", "app_name", "Mpv∞-Debug")
+      resValue("string", "app_name", "AmirrezaMPV-Debug")
       ndk {
         debugSymbolLevel = "none"
       }
@@ -206,12 +207,7 @@ androidComponents {
   val abiCodes =
     mutableMapOf(
       "armeabi-v7a" to 1,
-      "arm64-v8a" to 2,
     )
-  if (enableX86) {
-    abiCodes["x86"] = 3
-    abiCodes["x86_64"] = 4
-  }
 
   onVariants { variant ->
     val isUniversalOnly =
@@ -225,9 +221,7 @@ androidComponents {
           .find { it.filterType == FilterConfiguration.FilterType.ABI }
           ?.identifier
 
-      if (isUniversalOnly && abi != null && abi != "arm64-v8a") {
-        output.enabled.set(false)
-      }
+      if (isUniversalOnly && abi != null && abi != "armeabi-v7a") output.enabled.set(false)
 
       val channelVersionCode =
         if (variant.buildType == "preview") previewVersionCode else (output.versionCode.orNull ?: stableVersionCode)
@@ -327,7 +321,6 @@ dependencies {
   implementation("io.github.peerless2012:ass-kt:0.5.1")
   implementation("io.github.peerless2012:ass-media:0.5.1")
   implementation(project(":subtitle-libass"))
-  implementation(project(":media3-decoder-ffmpeg"))
   implementation(platform(libs.sora.editor.bom))
   implementation(libs.sora.editor)
   implementation(libs.sora.language.textmate)
@@ -357,14 +350,9 @@ dependencies {
   implementation(libs.reorderable)
   implementation(libs.androidx.biometric)
 
-  // libtorrent4j's Java API plus the native library for every enabled APK ABI.
+  // libtorrent4j's Java API plus the native library for the enabled 32-bit APK ABI.
   implementation(libs.libtorrent4j)
-  implementation(libs.libtorrent4j.android.arm64)
   implementation(libs.libtorrent4j.android.arm)
-  if (enableX86) {
-    implementation(libs.libtorrent4j.android.x86)
-    implementation(libs.libtorrent4j.android.x8664)
-  }
 }
 
 // ---------------- Git helpers ----------------

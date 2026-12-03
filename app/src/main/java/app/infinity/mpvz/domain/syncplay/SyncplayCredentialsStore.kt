@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -22,7 +22,7 @@ data class SyncplayCredentials(
   companion object {
     const val DEFAULT_HOST = "syncplay.pl"
     const val DEFAULT_PORT = 8999
-    const val DEFAULT_USERNAME = "Mpv∞user"
+    const val DEFAULT_USERNAME = "AmirrezaMPVuser"
     const val DEFAULT_ROOM = "TestRoom"
   }
 }

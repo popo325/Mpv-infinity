@@ -59,8 +59,8 @@ jobs:
 
       - name: Verify LGPL-only MPV runtimes
         run: |
-          python3 scripts/verify-mpv-aar-lgpl.py app/libs/mpvlib.aar --abis arm64-v8a,armeabi-v7a,x86,x86_64 --only-selected-abis --require-vulkan
-          python3 scripts/verify-mpv-aar-lgpl.py app/libs/mpvlib-no-vulkun.aar --abis arm64-v8a,armeabi-v7a,x86,x86_64 --only-selected-abis --forbid-vulkan
+          python3 scripts/verify-mpv-aar-lgpl.py app/libs/mpvlib.aar --abis armeabi-v7a --only-selected-abis --require-vulkan
+          python3 scripts/verify-mpv-aar-lgpl.py app/libs/mpvlib-no-vulkun.aar --abis armeabi-v7a --only-selected-abis --forbid-vulkan
 
       - name: Build all stable APK variants
         shell: bash
@@ -103,7 +103,7 @@ jobs:
           }
 
           release_dir="app/build/outputs/apk/standard/release"
-          for abi in universal arm64-v8a armeabi-v7a x86 x86_64; do
+          for abi in universal armeabi-v7a; do
             sign_apk \
               "$release_dir/app-standard-${abi}-release-unsigned.apk" \
               "$release_dir/app-standard-${abi}-release.apk"
@@ -118,15 +118,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p release
-          cp app/build/outputs/apk/standard/release/app-standard-universal-release.apk release/mpv-infinity-standard-universal-${VERSION_TAG}.apk
-          cp app/build/outputs/apk/standard/release/app-standard-arm64-v8a-release.apk release/mpv-infinity-standard-arm64-v8a-${VERSION_TAG}.apk
-          cp app/build/outputs/apk/standard/release/app-standard-armeabi-v7a-release.apk release/mpv-infinity-standard-armeabi-v7a-${VERSION_TAG}.apk
-          cp app/build/outputs/apk/standard/release/app-standard-x86-release.apk release/mpv-infinity-standard-x86-${VERSION_TAG}.apk
-          cp app/build/outputs/apk/standard/release/app-standard-x86_64-release.apk release/mpv-infinity-standard-x86_64-${VERSION_TAG}.apk
-          cp app/build/outputs/apk/noVulkan/release/app-noVulkan-universal-release.apk release/mpv-infinity-no-vulkan-universal-${VERSION_TAG}.apk
+          cp app/build/outputs/apk/standard/release/app-standard-universal-release.apk release/AmirrezaMPV-standard-universal-${VERSION_TAG}.apk
+          cp app/build/outputs/apk/standard/release/app-standard-armeabi-v7a-release.apk release/AmirrezaMPV-standard-armeabi-v7a-${VERSION_TAG}.apk
+          cp app/build/outputs/apk/noVulkan/release/app-noVulkan-universal-release.apk release/AmirrezaMPV-no-vulkan-universal-${VERSION_TAG}.apk
 
           cat > release-notes.md <<EOF
-          ## Mpv∞ ${VERSION_TAG}
+          ## AmirrezaMPV ${VERSION_TAG}
 
           ### Highlights
 
@@ -142,7 +139,7 @@ jobs:
 
           ### Downloads
 
-          Choose the standard APK for most devices. Use the ARM64 variant for modern 64-bit ARM phones, ARMv7 for older 32-bit ARM devices, x86 or x86_64 for compatible emulator and Intel devices, and no-Vulkan for devices where Vulkan playback is unavailable or unstable.
+          Choose the standard APK for supported 32-bit ARM devices, and use no-Vulkan for devices where Vulkan playback is unavailable or unstable.
           EOF
 
           : > checksums.txt
@@ -158,18 +155,15 @@ jobs:
         with:
           tag_name: ${{ env.VERSION_TAG }}
           target_commitish: ${{ github.sha }}
-          name: Mpv∞ ${{ env.VERSION_TAG }}
+          name: AmirrezaMPV ${{ env.VERSION_TAG }}
           body_path: release-notes.md
           draft: false
           prerelease: false
           generate_release_notes: false
           fail_on_unmatched_files: true
           files: |
-            release/mpv-infinity-standard-universal-${{ env.VERSION_TAG }}.apk
-            release/mpv-infinity-standard-arm64-v8a-${{ env.VERSION_TAG }}.apk
-            release/mpv-infinity-standard-armeabi-v7a-${{ env.VERSION_TAG }}.apk
-            release/mpv-infinity-standard-x86-${{ env.VERSION_TAG }}.apk
-            release/mpv-infinity-standard-x86_64-${{ env.VERSION_TAG }}.apk
-            release/mpv-infinity-no-vulkan-universal-${{ env.VERSION_TAG }}.apk
+            release/AmirrezaMPV-standard-universal-${{ env.VERSION_TAG }}.apk
+            release/AmirrezaMPV-standard-armeabi-v7a-${{ env.VERSION_TAG }}.apk
+            release/AmirrezaMPV-no-vulkan-universal-${{ env.VERSION_TAG }}.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -19,7 +19,7 @@ internal data class MkvCueIndexSnapshot(
 )
 
 internal object MkvCueIndex {
-  private const val TAG = "Mpv∞-MkvIndex"
+  private const val TAG = "AmirrezaMPV-MkvIndex"
   private const val EBML_ID = 0x1A45DFA3L
   private const val SEGMENT_ID = 0x18538067L
   private const val CUES_ID = 0x1C53BB6BL

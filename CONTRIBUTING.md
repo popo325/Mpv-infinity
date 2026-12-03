@@ -1,6 +1,6 @@
-# Contributing to Mpv∞
+# Contributing to AmirrezaMPV
 
-Thank you for helping improve Mpv∞. This repository is an Android media-player project built with Kotlin, Jetpack Compose, MPV/libmpv, and AndroidX Media3.
+Thank you for helping improve AmirrezaMPV. This repository is an Android media-player project built with Kotlin, Jetpack Compose, MPV/libmpv, and AndroidX Media3.
 
 ## Before opening an issue
 
@@ -27,7 +27,7 @@ Use short, imperative commit subjects, such as `fix: preserve subtitle selection
 
 ## License
 
-The covered source version and upcoming release offer custom [Mpv∞ Permission-Only Terms 1.0](LICENSE) for all project material ZHINFINITY owns or has express authority to offer under those exact terms, including unchanged carried-forward interpolation/feature code. It is not limited to new additions. See [LICENSE-BOUNDARY.md](LICENSE-BOUNDARY.md) for the owner-approved source boundary, preserved grants, third-party terms, ownership gaps, and binary-release gates. Merging this policy does not publish a tagged release.
+The covered source version and upcoming release offer custom [AmirrezaMPV Permission-Only Terms 1.0](LICENSE) for all project material ZHINFINITY owns or has express authority to offer under those exact terms, including unchanged carried-forward interpolation/feature code. It is not limited to new additions. See [LICENSE-BOUNDARY.md](LICENSE-BOUNDARY.md) for the owner-approved source boundary, preserved grants, third-party terms, ownership gaps, and binary-release gates. Merging this policy does not publish a tagged release.
 
 Everyone may download, install, update, and use official, unmodified app releases from ZHINFINITY or an authorized distributor under LICENSE section 2.1 without asking for permission. The contribution restrictions below concern code reuse and publication, not ordinary app use; independently applicable rights under LICENSE sections 4 and 5 remain intact.
 

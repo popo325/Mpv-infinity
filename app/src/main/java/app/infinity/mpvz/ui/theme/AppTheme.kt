@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -36,15 +36,15 @@ enum class AppTheme(
 ) {
   Default(
     titleRes = R.string.theme_default,
-    primaryLight = Color(0xFF794F81),
-    primaryDark = Color(0xFFE8B5EF),
-    secondaryLight = Color(0xFF6A596C),
-    secondaryDark = Color(0xFFD6C0D6),
-    tertiaryLight = Color(0xFF82524D),
-    tertiaryDark = Color(0xFFF5B7B0),
-    // Low-chroma lavender grey: comfortably bright without a pure-white canvas.
-    backgroundLight = Color(0xFFF7F5F8),
-    backgroundDark = Color(0xFF161217),
+    primaryLight = Color(0xFF5532E8),
+    primaryDark = Color(0xFF9D82FF),
+    secondaryLight = Color(0xFF50607A),
+    secondaryDark = Color(0xFFC1CCE0),
+    tertiaryLight = Color(0xFF7284A5),
+    tertiaryDark = Color(0xFFD5DDF0),
+    // AmirrezaMPV brand palette: near-black surfaces, metallic silver and neon violet.
+    backgroundLight = Color(0xFFF2F4F9),
+    backgroundDark = Color(0xFF08090D),
   ),
   Dynamic(
     titleRes = R.string.theme_dynamic,

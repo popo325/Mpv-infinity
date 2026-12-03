@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-# Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code. See LICENSE.
+# Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code. See LICENSE.
 """Exercise the actual 22->23 SQL without compiling or mocking a database."""
 from pathlib import Path
 import re

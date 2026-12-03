@@ -1,15 +1,15 @@
-# Mpv∞ Lua and JavaScript Command Guide
+# AmirrezaMPV Lua and JavaScript Command Guide
 
-This file documents the public scripting surface that Mpv∞ exposes to mpv Lua
+This file documents the public scripting surface that AmirrezaMPV exposes to mpv Lua
 and JavaScript scripts.
 
-Scripts talk to Mpv∞ by writing string values to properties under:
+Scripts talk to AmirrezaMPV by writing string values to properties under:
 
 ```text
 user-data/Mpv∞/*
 ```
 
-Mpv∞ observes those properties, performs the native player action, and clears
+AmirrezaMPV observes those properties, performs the native player action, and clears
 the command property after handling it. The only exception is the curl bridge:
 `curl_request` and `curl_response` are kept long enough for async HTTP handling.
 
@@ -20,18 +20,18 @@ The examples below use public no-auth API endpoints from:
 
 ## Quick Start
 
-1. Enable Lua/JS scripting in Mpv∞ advanced settings.
+1. Enable Lua/JS scripting in AmirrezaMPV advanced settings.
 2. Put script files in the selected mpv config folder.
-3. Prefer the `scripts/` subfolder. Mpv∞ also falls back to the config root.
+3. Prefer the `scripts/` subfolder. AmirrezaMPV also falls back to the config root.
 4. Use `.lua` for Lua scripts and `.js` for JavaScript scripts.
-5. Select the scripts in the Mpv∞ scripts panel.
+5. Select the scripts in the AmirrezaMPV scripts panel.
 6. Reopen the video if a script was added before playback started.
 
-Mpv∞ also syncs `script-opts/` from the selected mpv config folder.
+AmirrezaMPV also syncs `script-opts/` from the selected mpv config folder.
 
 ## Important Rules
 
-- Every Mpv∞ command property is handled as a string.
+- Every AmirrezaMPV command property is handled as a string.
 - Seek values must be integer seconds. Do not send decimals.
 - `seek_to_with_text` and `seek_by_with_text` use the format `seconds|message`.
 - `curl_request` is async. Always observe `curl_response`.
@@ -44,16 +44,16 @@ Mpv∞ also syncs `script-opts/` from the selected mpv config folder.
 
 | Property | Value | What it does |
 | --- | --- | --- |
-| `user-data/Mpv∞/show_text` | Any string | Shows a native Mpv∞ text overlay. |
+| `user-data/Mpv∞/show_text` | Any string | Shows a native AmirrezaMPV text overlay. |
 | `user-data/Mpv∞/toggle_ui` | `show`, `hide`, `toggle` | Shows, hides, or toggles player controls. |
-| `user-data/Mpv∞/show_panel` | Panel id | Opens a native Mpv∞ sheet or panel. |
+| `user-data/Mpv∞/show_panel` | Panel id | Opens a native AmirrezaMPV sheet or panel. |
 | `user-data/Mpv∞/seek_to` | Integer seconds | Seeks to an absolute timestamp. |
 | `user-data/Mpv∞/seek_by` | Integer seconds | Seeks relative to the current timestamp. |
 | `user-data/Mpv∞/seek_to_with_text` | `seconds|message` | Absolute seek with overlay text. |
 | `user-data/Mpv∞/seek_by_with_text` | `seconds|message` | Relative seek with overlay text. |
 | `user-data/Mpv∞/software_keyboard` | `show`, `hide`, `toggle` | Controls the Android software keyboard. |
 | `user-data/Mpv∞/curl_request` | JSON string | Runs an async HTTP request through native curl. |
-| `user-data/Mpv∞/curl_response` | JSON string | Response written by Mpv∞. Scripts should observe it. |
+| `user-data/Mpv∞/curl_response` | JSON string | Response written by AmirrezaMPV. Scripts should observe it. |
 
 Supported panel ids:
 
@@ -75,30 +75,30 @@ not implement public behavior for them. Treat them as reserved.
 
 ## Full Working Lua Example
 
-Save this as `Mpv∞_demo.lua` in your mpv `scripts/` folder.
+Save this as `AmirrezaMPV_demo.lua` in your mpv `scripts/` folder.
 
 It fetches a public JSONPlaceholder post, shows the post title, and includes
-key bindings for common Mpv∞ commands.
+key bindings for common AmirrezaMPV commands.
 
 ```lua
--- Mpv∞_demo.lua
+-- AmirrezaMPV_demo.lua
 
 local utils = require("mp.utils")
 
-local REQUEST_ID = "Mpv∞-demo-lua-post"
+local REQUEST_ID = "AmirrezaMPV-demo-lua-post"
 
-local function Mpv∞(command, value)
+local function AmirrezaMPV(command, value)
     mp.set_property("user-data/Mpv∞/" .. command, tostring(value))
 end
 
 local function show(message)
-    Mpv∞("show_text", message)
+    AmirrezaMPV("show_text", message)
 end
 
 local function fetch_post()
     show("Fetching JSONPlaceholder post...")
 
-    Mpv∞("curl_request", utils.format_json({
+    AmirrezaMPV("curl_request", utils.format_json({
         id = REQUEST_ID,
         url = "https://jsonplaceholder.typicode.com/posts/1",
         method = "GET",
@@ -136,52 +136,52 @@ end)
 
 mp.register_event("file-loaded", fetch_post)
 
-mp.add_key_binding("J", "Mpv∞-fetch-jsonplaceholder-post", fetch_post)
-mp.add_key_binding("U", "Mpv∞-toggle-ui", function()
-    Mpv∞("toggle_ui", "toggle")
+mp.add_key_binding("J", "AmirrezaMPV-fetch-jsonplaceholder-post", fetch_post)
+mp.add_key_binding("U", "AmirrezaMPV-toggle-ui", function()
+    AmirrezaMPV("toggle_ui", "toggle")
 end)
-mp.add_key_binding("V", "Mpv∞-open-video-filters", function()
-    Mpv∞("show_panel", "video_filters")
+mp.add_key_binding("V", "AmirrezaMPV-open-video-filters", function()
+    AmirrezaMPV("show_panel", "video_filters")
 end)
-mp.add_key_binding("RIGHT", "Mpv∞-seek-forward", function()
-    Mpv∞("seek_by_with_text", "30|Forward 30 seconds")
+mp.add_key_binding("RIGHT", "AmirrezaMPV-seek-forward", function()
+    AmirrezaMPV("seek_by_with_text", "30|Forward 30 seconds")
 end)
-mp.add_key_binding("LEFT", "Mpv∞-seek-back", function()
-    Mpv∞("seek_by_with_text", "-10|Back 10 seconds")
+mp.add_key_binding("LEFT", "AmirrezaMPV-seek-back", function()
+    AmirrezaMPV("seek_by_with_text", "-10|Back 10 seconds")
 end)
 ```
 
 ## Full Working JavaScript Example
 
-Save this as `Mpv∞_demo.js` in your mpv `scripts/` folder.
+Save this as `AmirrezaMPV_demo.js` in your mpv `scripts/` folder.
 
 This example uses ES5-style JavaScript for mpv compatibility. It sends a POST
 request to JSONPlaceholder and shows the fake created post id returned by the
 public test API.
 
 ```javascript
-// Mpv∞_demo.js
+// AmirrezaMPV_demo.js
 
-var REQUEST_ID = "Mpv∞-demo-js-create-post";
+var REQUEST_ID = "AmirrezaMPV-demo-js-create-post";
 
-function Mpv∞(command, value) {
+function AmirrezaMPV(command, value) {
     mp.set_property("user-data/Mpv∞/" + command, String(value));
 }
 
 function show(message) {
-    Mpv∞("show_text", message);
+    AmirrezaMPV("show_text", message);
 }
 
 function createPost() {
     var payload = {
-        title: "Mpv∞ JavaScript curl test",
-        body: "Posted from an mpv JavaScript script through Mpv∞ curl.",
+        title: "AmirrezaMPV JavaScript curl test",
+        body: "Posted from an mpv JavaScript script through AmirrezaMPV curl.",
         userId: 1
     };
 
     show("Posting to JSONPlaceholder...");
 
-    Mpv∞("curl_request", JSON.stringify({
+    AmirrezaMPV("curl_request", JSON.stringify({
         id: REQUEST_ID,
         url: "https://jsonplaceholder.typicode.com/posts",
         method: "POST",
@@ -228,15 +228,15 @@ mp.observe_property("user-data/Mpv∞/curl_response", "string", function(name, v
     show("Created fake post #" + body.id + "\nHTTP " + res.status);
 });
 
-mp.add_key_binding("P", "Mpv∞-create-jsonplaceholder-post", createPost);
-mp.add_key_binding("U", "Mpv∞-toggle-ui-js", function() {
-    Mpv∞("toggle_ui", "toggle");
+mp.add_key_binding("P", "AmirrezaMPV-create-jsonplaceholder-post", createPost);
+mp.add_key_binding("U", "AmirrezaMPV-toggle-ui-js", function() {
+    AmirrezaMPV("toggle_ui", "toggle");
 });
-mp.add_key_binding("S", "Mpv∞-open-subtitle-settings-js", function() {
-    Mpv∞("show_panel", "subtitle_settings");
+mp.add_key_binding("S", "AmirrezaMPV-open-subtitle-settings-js", function() {
+    AmirrezaMPV("show_panel", "subtitle_settings");
 });
-mp.add_key_binding("K", "Mpv∞-show-keyboard-js", function() {
-    Mpv∞("software_keyboard", "show");
+mp.add_key_binding("K", "AmirrezaMPV-show-keyboard-js", function() {
+    AmirrezaMPV("software_keyboard", "show");
 });
 ```
 
@@ -244,7 +244,7 @@ mp.add_key_binding("K", "Mpv∞-show-keyboard-js", function() {
 
 ### `show_text`
 
-Shows a short native Mpv∞ overlay.
+Shows a short native AmirrezaMPV overlay.
 
 Lua:
 
@@ -282,7 +282,7 @@ mp.set_property("user-data/Mpv∞/toggle_ui", "toggle");
 
 ### `show_panel`
 
-Opens a native Mpv∞ sheet or panel.
+Opens a native AmirrezaMPV sheet or panel.
 
 Lua:
 
@@ -385,7 +385,7 @@ native libcurl bridge. Scripts write a JSON request to:
 user-data/Mpv∞/curl_request
 ```
 
-Mpv∞ writes the response to:
+AmirrezaMPV writes the response to:
 
 ```text
 user-data/Mpv∞/curl_response
@@ -397,7 +397,7 @@ Requests are async. Playback continues while the request runs.
 
 | Field | Type | Required | Default | Notes |
 | --- | --- | --- | --- | --- |
-| `id` | string | No | UUID generated by Mpv∞ | Use your own id so scripts can match responses. |
+| `id` | string | No | UUID generated by AmirrezaMPV | Use your own id so scripts can match responses. |
 | `url` | string | Yes | none | Must not be blank. Use `http://` or `https://`. |
 | `method` | string | No | `GET` | Supported: `GET`, `HEAD`, `POST`, `PUT`, `PATCH`, `DELETE`. |
 | `headers` | object | No | `{}` | String key/value request headers. Maximum 64 headers. |
@@ -502,7 +502,7 @@ mp.observe_property("user-data/Mpv∞/curl_response", "string", function(name, v
 
 ## Custom Buttons
 
-Mpv∞ custom buttons support Lua and JavaScript actions.
+AmirrezaMPV custom buttons support Lua and JavaScript actions.
 
 In the Custom Button editor:
 
@@ -512,7 +512,7 @@ In the Custom Button editor:
 - `On startup` is optional.
 - `Script language` can be Lua or JavaScript.
 
-Paste only the action body into the editor. Mpv∞ wraps it in a generated
+Paste only the action body into the editor. AmirrezaMPV wraps it in a generated
 script and registers the correct script message internally.
 
 Lua tap action example:
@@ -545,7 +545,7 @@ mp.set_property("user-data/Mpv∞/show_text", "Zoom reset");
 
 Generated custom button internals:
 
-- Mpv∞ writes generated scripts to the app internal `scripts/` directory.
+- AmirrezaMPV writes generated scripts to the app internal `scripts/` directory.
 - Lua buttons are generated into `custombuttons.lua`.
 - JavaScript buttons are generated into `custombuttons.js`.
 - Tapping a button sends `script-message call_button_<safe_id>`.
@@ -559,7 +559,7 @@ files. They exist only inside generated custom button scripts.
 
 ## Android Telemetry Properties
 
-Mpv∞ writes Android device state into mpv `user-data/android/*` properties.
+AmirrezaMPV writes Android device state into mpv `user-data/android/*` properties.
 Scripts can read or observe these values.
 
 | Property | Type | Meaning |
@@ -600,7 +600,7 @@ mp.observe_property("user-data/android/battery-level", "native", function(name, 
 
 If a command does nothing:
 
-- Confirm scripting is enabled in Mpv∞ settings.
+- Confirm scripting is enabled in AmirrezaMPV settings.
 - Confirm the script is selected in the scripts panel.
 - Confirm the script file extension is `.lua` or `.js`.
 - Use integer seconds for seek commands.

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -120,9 +120,9 @@ class CrashActivity : AppCompatActivity() {
 
   private fun deleteDatabase(): Boolean =
     try {
-      val dbFile = getDatabasePath("Mpv∞.db")
-      val dbWalFile = File(dbFile.parent, "Mpv∞.db-wal")
-      val dbShmFile = File(dbFile.parent, "Mpv∞.db-shm")
+      val dbFile = getDatabasePath("AmirrezaMPV.db")
+      val dbWalFile = File(dbFile.parent, "AmirrezaMPV.db-wal")
+      val dbShmFile = File(dbFile.parent, "AmirrezaMPV.db-shm")
 
       var deleted = false
       if (dbFile.exists()) {
@@ -148,8 +148,8 @@ class CrashActivity : AppCompatActivity() {
         "database",
         "sqlite",
         "room",
-        "Mpv∞.db",
-        "Mpv∞Database",
+        "AmirrezaMPV.db",
+        "AmirrezaMPVDatabase",
         "android.database",
         "androidx.room",
         "SQLiteException",
@@ -187,7 +187,7 @@ class CrashActivity : AppCompatActivity() {
       }
 
       withContext(NonCancellable) {
-        val file = File(activity.cacheDir, "Mpv∞_logs.txt")
+        val file = File(activity.cacheDir, "AmirrezaMPV_logs.txt")
         if (file.exists()) file.delete()
         file.createNewFile()
         file.appendText(concatLogs(deviceInfo, exceptionString, logcat))
@@ -241,7 +241,7 @@ class CrashActivity : AppCompatActivity() {
               "media3_flow_route",
               "flow_summary",
               "MpvInfinityFlowVk",
-              "Mpv∞-Media3",
+              "AmirrezaMPV-Media3",
               "ExoPlayer",
               "Media3",
               "MediaCodec",
@@ -396,7 +396,7 @@ class CrashActivity : AppCompatActivity() {
               onClick = {
                 SafeClipboard.copyPlainText(
                   context = this@CrashActivity,
-                  label = "Mpv∞_crash_logs",
+                  label = "AmirrezaMPV_crash_logs",
                   text = concatLogs(collectDeviceInfo(), exceptionString, logcat),
                 )
               },

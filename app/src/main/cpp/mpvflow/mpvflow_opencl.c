@@ -1,9 +1,9 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  *
- * Optional OpenCL/QCOM AHardwareBuffer backend for Mpv∞ Flow. OpenCL symbols
+ * Optional OpenCL/QCOM AHardwareBuffer backend for AmirrezaMPV Flow. OpenCL symbols
  * are resolved at runtime; no OpenCL vendor library is a build-time dependency.
  */
 #include "mpvflow_opencl.h"

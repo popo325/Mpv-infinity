@@ -99,16 +99,6 @@ class AndroidNdkPathTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid pinned Android NDK version"):
             resolve_android_ndk(self.project, "../ndk", {"ANDROID_HOME": str(self.root)})
 
-    def test_gradle_task_does_not_access_agp_sdk_components(self) -> None:
-        gradle_file = (ROOT / "media3-decoder-ffmpeg/build.gradle.kts").read_text(
-            encoding="utf-8"
-        )
-        prepare_script = (ROOT / "scripts/prepare-media3-dca-native.sh").read_text(
-            encoding="utf-8"
-        )
-        self.assertNotIn("android.sdkComponents.ndkDirectory", gradle_file)
-        self.assertIn('"androidNdkVersion"', gradle_file)
-        self.assertIn("android_ndk_path.py", prepare_script)
 
 
 if __name__ == "__main__":

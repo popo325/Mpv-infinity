@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -445,7 +445,7 @@ class MediaPlaybackService :
     private val persistenceScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val closedAudioSessionMarker = ClosedAudioSessionMarker()
     private const val NOTIFICATION_ID = 1
-    private const val NOTIFICATION_CHANNEL_ID = "Mpv∞_playback_channel"
+    private const val NOTIFICATION_CHANNEL_ID = "AmirrezaMPV_playback_channel"
     private const val PLAYBACK_STATE_SAVE_INTERVAL_MS = 5000L
     private const val PROGRESS_NOTIFICATION_UPDATE_INTERVAL_MS = 2000L
     private const val MEDIA_NOTIFICATION_UPDATE_INTERVAL_MS = 1000L

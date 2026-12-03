@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -31,7 +31,7 @@ class SettingsManager(
   private val database: MpvInfinityDatabase,
 ) {
   companion object {
-    private const val TAG_ROOT = "Mpv∞Settings"
+    private const val TAG_ROOT = "AmirrezaMPVSettings"
     private const val TAG_PREFERENCES = "preferences"
     private const val TAG_PREFERENCE = "preference"
     private const val TAG_DATABASE = "database"
@@ -319,7 +319,7 @@ class SettingsManager(
 
   fun getDefaultExportFilename(): String {
     val dateFormat = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault())
-    return "Mpv∞_settings_${dateFormat.format(Date())}.xml"
+    return "AmirrezaMPV_settings_${dateFormat.format(Date())}.xml"
   }
 
   data class ImportStats(

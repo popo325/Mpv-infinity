@@ -3,7 +3,7 @@ name: Rebuild LGPL-only MPV AARs
 on:
   push:
     branches:
-      - Mpv∞-flow
+      - AmirrezaMPV-flow
     paths:
       - .github/workflows/mpv-lgpl-aar.yml
       - scripts/build-mpv-lgpl-aar.sh
@@ -34,7 +34,7 @@ jobs:
       - name: Test single-ABI routing and GPL source patches
         run: python3 scripts/tests/mpv_lgpl_builder_patch_test.py
 
-      - name: Test four-ABI AAR merge
+      - name: Test 32-bit AAR merge
         run: python3 scripts/tests/merge_mpv_lgpl_aars_test.py
 
       - name: Test libudfread AAR packaging
@@ -53,10 +53,7 @@ jobs:
       max-parallel: 4
       matrix:
         abi:
-          - arm64-v8a
           - armeabi-v7a
-          - x86
-          - x86_64
     steps:
       - name: Check out repository
         uses: actions/checkout@v6
@@ -110,7 +107,7 @@ jobs:
           compression-level: 0
 
   package-and-verify:
-    name: Merge and verify four-ABI AARs
+    name: Merge and verify 32-bit AARs
     needs: build-single-abi
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -118,7 +115,7 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v6
 
-      - name: Download all four verified ABI artifacts
+      - name: Download all verified 32-bit ABI artifacts
         uses: actions/download-artifact@v8.0.2
         with:
           pattern: mpv-lgpl-abi-${{ github.sha }}-*
@@ -128,12 +125,12 @@ jobs:
       - name: Merge ABI archives into the final AARs
         run: |
           mkdir -p rebuilt
-          python3 scripts/merge-mpv-lgpl-aars.py matrix-artifacts rebuilt --abis arm64-v8a,armeabi-v7a,x86,x86_64
+          python3 scripts/merge-mpv-lgpl-aars.py matrix-artifacts rebuilt --abis armeabi-v7a
 
-      - name: Verify both combined four-ABI runtime profiles
+      - name: Verify both combined 32-bit runtime profiles
         run: |
-          python3 scripts/verify-mpv-aar-lgpl.py rebuilt/mpvlib.aar --abis arm64-v8a,armeabi-v7a,x86,x86_64 --only-selected-abis --require-vulkan
-          python3 scripts/verify-mpv-aar-lgpl.py rebuilt/mpvlib-no-vulkun.aar --abis arm64-v8a,armeabi-v7a,x86,x86_64 --only-selected-abis --forbid-vulkan
+          python3 scripts/verify-mpv-aar-lgpl.py rebuilt/mpvlib.aar --abis armeabi-v7a --only-selected-abis --require-vulkan
+          python3 scripts/verify-mpv-aar-lgpl.py rebuilt/mpvlib-no-vulkun.aar --abis armeabi-v7a --only-selected-abis --forbid-vulkan
 
       - name: Record final archive checksums
         run: cd rebuilt && sha256sum mpvlib.aar mpvlib-no-vulkun.aar > mpv-lgpl-aar-SHA256SUMS.txt

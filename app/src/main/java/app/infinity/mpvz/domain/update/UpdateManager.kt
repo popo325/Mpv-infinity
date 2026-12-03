@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -147,7 +147,7 @@ class UpdateManager(
       val compatibleAssets =
       assets.filter { asset ->
         (asset.name.startsWith("Mpv", ignoreCase = true) ||
-          asset.name.startsWith("mpv-infinity-", ignoreCase = true)) &&
+          asset.name.startsWith("AmirrezaMPV-", ignoreCase = true)) &&
           asset.name.endsWith(".apk", ignoreCase = true) &&
           asset.name.matchesApkVariant(BuildConfig.UPDATE_APK_VARIANT)
       }
@@ -203,13 +203,14 @@ class UpdateManager(
         Build.CPU_ABI
       }
 
-    // Map Android ABI names to your APK naming convention
+    // The project ships only 32-bit APKs. A 64-bit Android device can run the
+    // matching 32-bit userspace package, but must never select a 64-bit asset.
     return when (primaryAbi) {
-      "arm64-v8a" -> "arm64-v8a"
+      "arm64-v8a" -> "armeabi-v7a"
       "armeabi-v7a" -> "armeabi-v7a"
       "x86" -> "x86"
-      "x86_64" -> "x86_64"
-      else -> "universal" // Fallback for unknown architectures
+      "x86_64" -> "x86"
+      else -> "armeabi-v7a" // Fallback to the default 32-bit package
     }
   }
 
@@ -275,6 +276,6 @@ class UpdateManager(
     const val PREVIEW_RELEASE_URL = "https://raw.githubusercontent.com/ZHINFINITY/Mpv-infinity/main/latest.json"
     const val LEGACY_IGNORED_VERSION_KEY = "ignored_version"
     val PREVIEW_TAG_REGEX = Regex("""(?:preview-)?r(\d+)""", RegexOption.IGNORE_CASE)
-    val SUPPORTED_ARCHITECTURES = setOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
+    val SUPPORTED_ARCHITECTURES = setOf("armeabi-v7a", "x86")
   }
 }

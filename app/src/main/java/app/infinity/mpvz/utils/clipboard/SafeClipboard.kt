@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -19,7 +19,7 @@ import java.nio.charset.StandardCharsets
 object SafeClipboard {
   const val MAX_CLIPBOARD_BYTES: Int = 512 * 1024
   private const val RETRY_BYTES: Int = 128 * 1024
-  private const val LEGACY_DEBUG_DUMP_LABEL = "Mpv∞_logs"
+  private const val LEGACY_DEBUG_DUMP_LABEL = "AmirrezaMPV_logs"
 
   data class TruncatedText(
     val text: String,

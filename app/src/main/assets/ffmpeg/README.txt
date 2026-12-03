@@ -1,6 +1,6 @@
-The arm64-v8a FFmpeg helper executables are packaged as
+The armeabi-v7a FFmpeg helper executables are packaged as
 `libffmpeg_exec.so` and `libffprobe_exec.so` under
-`app/src/main/jniLibs/arm64-v8a`. They are FFmpeg 9.0, built for Android by:
+`app/src/main/jniLibs/armeabi-v7a`. They are FFmpeg 9.0, built for Android by:
 https://github.com/hzw1199/Android-FFmpeg-Prebuilt
 
 The helpers are stripped for production size while retaining the muxing and

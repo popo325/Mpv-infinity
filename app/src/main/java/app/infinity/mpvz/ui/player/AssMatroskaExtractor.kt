@@ -158,7 +158,7 @@ private class AssTrackOutput(
       val document = completeAssDocument(codecPrivate)
       val added = rendererProvider()?.addTrack(trackId!!, document) == true
       android.util.Log.i(
-        "Mpv∞-Media3",
+        "AmirrezaMPV-Media3",
         "ASS track document id=$trackId codecPrivate=${codecPrivate.size} document=${document.size} added=$added",
       )
     }

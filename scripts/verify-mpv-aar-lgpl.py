@@ -17,10 +17,7 @@ PLACEBO_CONFIG_HEADERS = {
 }
 
 ABI_ELF = {
-    "arm64-v8a": ("ELF64", "AArch64"),
     "armeabi-v7a": ("ELF32", "ARM"),
-    "x86": ("ELF32", "Intel 80386"),
-    "x86_64": ("ELF64", "Advanced Micro Devices X86-64"),
 }
 ANDROID_SYSTEM_LIBS = {
     "libEGL.so",
@@ -200,7 +197,7 @@ def verify_ffmpeg(abi: str, name: str, path: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("aar", type=Path)
-    parser.add_argument("--abis", default="arm64-v8a,armeabi-v7a,x86,x86_64")
+    parser.add_argument("--abis", default="armeabi-v7a")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--require-vulkan", action="store_true")
     mode.add_argument("--forbid-vulkan", action="store_true")

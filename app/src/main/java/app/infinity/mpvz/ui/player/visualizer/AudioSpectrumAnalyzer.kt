@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -12,7 +12,7 @@ import kotlin.math.hypot
 import kotlin.math.sqrt
 
 /**
- * Audio spectrum analyzer for Mpv∞ using [android.media.audiofx.Visualizer].
+ * Audio spectrum analyzer for AmirrezaMPV using [android.media.audiofx.Visualizer].
  *
  * Captures live time-domain PCM waveforms and frequency-domain FFT bytes from the output mix / session ID
  * to drive [AudioFeatures] for 60 FPS visualizer rendering.

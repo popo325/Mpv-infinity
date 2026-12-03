@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -55,6 +55,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
@@ -109,7 +110,7 @@ class MPVView(
     private set
   var onSurfaceReady: (() -> Unit)? = null
   private var interpolationOutputFrameRate: Double? = null
-  private val mpvFlowDiagnosticsScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+  private var mpvFlowDiagnosticsScope = newMpvFlowDiagnosticsScope()
   private var mpvFlowDiagnosticsJob: Job? = null
   private var mpvFlowDiagnosticsEnabled = false
   private var mpvFlowOsdStatsEnabled = false
@@ -236,6 +237,9 @@ class MPVView(
 
   private fun startMpvFlowDiagnostics() {
     if (!(mpvFlowOsdStatsEnabled || mpvFlowDiagnosticsEnabled) || !isSurfaceReady || mpvFlowDiagnosticsJob?.isActive == true) return
+    if (!mpvFlowDiagnosticsScope.isActive) {
+      mpvFlowDiagnosticsScope = newMpvFlowDiagnosticsScope()
+    }
     mpvFlowDiagnosticsJob =
       mpvFlowDiagnosticsScope.launch {
         val sampleCache = MpvFlowRuntimeCadenceSampleCache()
@@ -269,6 +273,14 @@ class MPVView(
     mpvFlowDiagnosticsJob = null
     sendMpvFlowOsdStats(null)
   }
+
+  private fun closeMpvFlowDiagnostics() {
+    stopMpvFlowDiagnostics()
+    mpvFlowDiagnosticsScope.cancel()
+  }
+
+  private fun newMpvFlowDiagnosticsScope(): CoroutineScope =
+    CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
   private fun sendMpvFlowOsdStats(
     sample: MpvFlowRuntimeCadenceSample?,
@@ -1013,7 +1025,7 @@ class MPVView(
   }
 
   override fun onDetachedFromWindow() {
-    stopMpvFlowDiagnostics()
+    closeMpvFlowDiagnostics()
     super.onDetachedFromWindow()
   }
 
@@ -1373,7 +1385,12 @@ class MPVView(
         !MpvConfigOverridePolicy.ownsAny(MpvConfigControlledFeatures.FRAME_INTERPOLATION) &&
         !anime4kEnabled &&
         (forceMpvInterpolationOwner || decoderPreferences.playbackEngine.get() != PlaybackEngineMode.NATIVE)
-    val gpuNextEnabled = decoderPreferences.gpuNext.get() || flowRequiresVulkan
+    val gpuNextEnabled =
+      RendererBackendPolicy.shouldUseGpuNext(
+        userEnabled = decoderPreferences.gpuNext.get(),
+        flowRequiresGpuNext = flowRequiresVulkan,
+        processIs64Bit = android.os.Process.is64Bit(),
+      )
     val vulkanEnabled = shouldUseVulkan(
       ignoreForcedOpenGlFallback = ignoreForcedOpenGlFallback,
       forceForMpvFlow = flowRequiresVulkan,

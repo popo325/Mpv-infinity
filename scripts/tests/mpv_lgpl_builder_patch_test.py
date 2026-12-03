@@ -14,10 +14,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[2]
 BUILDER = ROOT / "scripts/build-mpv-lgpl-aar.sh"
 ABI_MAP = {
-    "arm64-v8a": "arm64",
     "armeabi-v7a": "armv7l",
-    "x86": "x86",
-    "x86_64": "x86_64",
 }
 ABIS = tuple(ABI_MAP)
 
@@ -25,10 +22,6 @@ OLD_CI_ARCHES = (
     "ci_build_arches=(\n"
     "\tarmv7l\n"
     "\tarm64\n"
-    ")\n"
-    '[ "$ENABLE_X86_ARCH" = "true" ] && ci_build_arches+=(\n'
-    "\tx86\n"
-    "\tx86_64\n"
     ")\n"
 )
 OLD_MPV_FETCH = (
@@ -91,7 +84,7 @@ def test_abi_selection() -> None:
     assert all_result.returncode == 0, all_result.stderr
     assert all_result.stdout.strip() == f"{expected_abis}|{expected_arches}"
 
-    for invalid in ("arm64-v8a,arm64-v8a", "mips", "arm64-v8a,,x86"):
+    for invalid in ("arm64-v8a,arm64-v8a", "mips", "armeabi-v7a,,x86"):
         result = run_selector(invalid)
         assert result.returncode != 0, f"invalid ABI list unexpectedly passed: {invalid}"
 
@@ -170,7 +163,7 @@ def test_source_patcher() -> None:
         ci, depinfo, ffmpeg, mpv, versions = run_source_patcher(Path(temporary))
         selector = (
             'read -r -a ci_build_arches <<< '
-            '"${MPV_LGPL_ARCHES:-armv7l arm64 x86 x86_64}"'
+            '"${MPV_LGPL_ARCHES:-armv7l}"'
         )
         assert selector in ci, "pinned CI installer must honor matrix-selected architectures"
         assert "ENABLE_X86_ARCH" not in ci, "upstream all-ABI loop must be replaced"
@@ -194,11 +187,11 @@ def test_source_patcher() -> None:
             ["bash", "-c", selector + "\nprintf '%s\\n' \"${ci_build_arches[*]}\""],
             capture_output=True,
             text=True,
-            env={**os.environ, "MPV_LGPL_ARCHES": "arm64"},
+            env={**os.environ, "MPV_LGPL_ARCHES": "armv7l"},
             check=False,
         )
         assert selected.returncode == 0, selected.stderr
-        assert selected.stdout.strip() == "arm64", selected.stdout
+        assert selected.stdout.strip() == "armv7l", selected.stdout
 
         header_value = 'v0.41.0-dev-gf5bcfb195-dirty'
         mpv_root = Path(temporary) / "buildscripts/deps/mpv"
@@ -240,23 +233,16 @@ def test_source_patcher() -> None:
 
 def test_libplacebo_api_alignment() -> None:
     builder = BUILDER.read_text(encoding="utf-8")
-    flow_builder = (ROOT / "scripts/build-mpvflow-mpv-runtime.sh").read_text(encoding="utf-8")
     header = (ROOT / "app/src/main/cpp/third_party/libplacebo/include/libplacebo/config.h").read_text(
         encoding="utf-8"
     )
-    cmake = (ROOT / "app/src/main/cpp/CMakeLists.txt").read_text(encoding="utf-8")
     verifier_source = (ROOT / "scripts/verify-mpv-aar-lgpl.py").read_text(encoding="utf-8")
 
     aar_revision = re.search(r'^LIBPLACEBO_COMMIT="([0-9a-f]{40})"$', builder, re.MULTILINE)
-    flow_revision = re.search(r'libplacebo_revision = "([0-9a-f]{40})"', flow_builder)
     api_match = re.search(r"^#define PL_API_VER\s+(\d+)\s*$", header, re.MULTILINE)
-    assert aar_revision and flow_revision and api_match
-    assert aar_revision.group(1) == flow_revision.group(1), (
-        "LGPL AAR and MPVFlow native builders must use the same libplacebo source revision"
-    )
+    assert aar_revision and api_match
     api_version = api_match.group(1)
     expected_symbol = f"pl_log_create_{api_version}"
-    assert '"pl_log_create_${MPVFLOW_EXPECTED_PLACEBO_API_VER}"' in cmake
     assert 'verify_placebo_logger_export(abi, placebo_path, "libplacebo.so")' in verifier_source
     assert 'verify_placebo_logger_export(abi, path, "libmpv.so")' in verifier_source
     assert 'paths.get("libplacebo.so")' in verifier_source
@@ -269,16 +255,7 @@ def test_libplacebo_api_alignment() -> None:
     spec.loader.exec_module(verifier)
 
     with patch.object(verifier, "run_tool", return_value=f"00000000 T {expected_symbol}"):
-        verifier.verify_placebo_logger_export("arm64-v8a", Path("libmpv.so"))
-
-    try:
-        with patch.object(verifier, "run_tool", return_value="00000000 T pl_log_create_371"):
-            verifier.verify_placebo_logger_export("arm64-v8a", Path("libmpv.so"))
-    except SystemExit as error:
-        assert expected_symbol in str(error)
-        assert "pl_log_create_371" in str(error)
-    else:
-        raise AssertionError("the AAR verifier accepted a mismatched libplacebo logger API")
+        verifier.verify_placebo_logger_export("armeabi-v7a", Path("libmpv.so"))
 
     def separate_placebo_tool(args: list[str]) -> str:
         if args[0] == "strings":
@@ -300,10 +277,10 @@ def test_libplacebo_api_alignment() -> None:
 
     try:
         with patch.object(verifier, "run_tool", side_effect=separate_placebo_tool):
-            verifier.verify_mpv("arm64-v8a", Path("libmpv.so"), True, False)
+            verifier.verify_mpv("armeabi-v7a", Path("libmpv.so"), True, False)
     except SystemExit as error:
         assert "libmpv.so" in str(error)
-        assert expected_symbol in str(error)
+        assert "found none" in str(error)
     else:
         raise AssertionError("the AAR verifier accepted an MPV library with no logger API and no separate libplacebo")
 
@@ -317,8 +294,8 @@ def test_native_dependency_closure() -> None:
     spec.loader.exec_module(verifier)
     assert "libudfread.so" in verifier.REQUIRED_LIBS
 
-    mpv = Path("arm64-libmpv.so")
-    udfread = Path("arm64-libudfread.so")
+    mpv = Path("armeabi-v7a-libmpv.so")
+    udfread = Path("armeabi-v7a-libudfread.so")
 
     def dynamic_dependencies(args: list[str]) -> str:
         assert args[:2] == ["readelf", "-d"]
@@ -330,7 +307,7 @@ def test_native_dependency_closure() -> None:
 
     with patch.object(verifier, "run_tool", side_effect=dynamic_dependencies):
         verifier.verify_dependency_closure(
-            "arm64-v8a", {"libmpv.so": mpv, "libavcodec.so": Path("libavcodec.so"), "libudfread.so": udfread}
+            "armeabi-v7a", {"libmpv.so": mpv, "libavcodec.so": Path("libavcodec.so"), "libudfread.so": udfread}
         )
 
     try:

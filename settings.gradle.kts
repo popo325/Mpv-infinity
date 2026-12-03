@@ -33,7 +33,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "Mpv∞"
+rootProject.name = "AmirrezaMPV"
 include(":app")
 include(":subtitle-libass")
-include(":media3-decoder-ffmpeg")

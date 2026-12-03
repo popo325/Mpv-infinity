@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -21,7 +21,7 @@ class DebugLogRepositoryTest {
           timeMillis = index.toLong(),
           timestamp = "00:00:00.000",
           level = DebugLogLevel.Info,
-          tag = "Mpv∞",
+          tag = "AmirrezaMPV",
           message = "MPVFLOW_DIAGNOSTIC event=source_pair_synthesis pair=$index",
         )
       }
@@ -61,7 +61,7 @@ class DebugLogRepositoryTest {
           timeMillis = index.toLong(),
           timestamp = "00:00:00.000",
           level = DebugLogLevel.Info,
-          tag = if (index == 1) "vf_mpvflow" else "Mpv∞",
+          tag = if (index == 1) "vf_mpvflow" else "AmirrezaMPV",
           message = message,
         )
       }
@@ -119,7 +119,7 @@ class DebugLogRepositoryTest {
           timeMillis = index.toLong(),
           timestamp = "00:00:00.000",
           level = DebugLogLevel.Info,
-          tag = "Mpv∞-Media3",
+          tag = "AmirrezaMPV-Media3",
           message = message,
         )
       }
@@ -138,9 +138,9 @@ class DebugLogRepositoryTest {
     val retained = retainDebugLogEntries(flowEntries + recentEntries)
     val nativeMedia3Logcat =
       listOf(
-        "11-11 00:49:06.349 7939 13041 I Mpv∞-Media3Flow: media3_flow_route enabled=true state=ready",
-        "11-11 00:49:06.350 7939 13041 I Mpv∞-Media3Flow: event=source_pair state=ready target_fps=120",
-        "11-11 00:49:06.349 7939 13041 I Mpv∞-Media3Flow: flow_summary targetFps=120 generatedFps=109.13 " +
+        "11-11 00:49:06.349 7939 13041 I AmirrezaMPV-Media3Flow: media3_flow_route enabled=true state=ready",
+        "11-11 00:49:06.350 7939 13041 I AmirrezaMPV-Media3Flow: event=source_pair state=ready target_fps=120",
+        "11-11 00:49:06.349 7939 13041 I AmirrezaMPV-Media3Flow: flow_summary targetFps=120 generatedFps=109.13 " +
           "generatedFrames=1988 droppedFrames=0 submissionFailures=0 " +
           "outputMetric=successful_eglSwapBuffers_return_not_scanout",
       ).joinToString("\n")

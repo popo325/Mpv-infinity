@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -542,7 +542,7 @@ fun TorrentResumeCard(
         }
       }
 
-      // Bottom-end file size badge (Mpv∞ style)
+      // Bottom-end file size badge (AmirrezaMPV style)
       if (entry.fileSize > 0L) {
         Box(
           modifier =

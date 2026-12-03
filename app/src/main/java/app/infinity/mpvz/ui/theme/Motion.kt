@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -42,7 +42,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.Modifier
 
 /**
- * Mpv∞ motion policy — respects system reduce-motion accessibility setting.
+ * AmirrezaMPV motion policy — respects system reduce-motion accessibility setting.
  * When reduce-motion is true, all animations use non-bouncing standard specs.
  */
 @Stable

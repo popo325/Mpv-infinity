@@ -8,7 +8,7 @@ from pathlib import Path
 import sys
 import zipfile
 
-SUPPORTED_ABIS = ("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
+SUPPORTED_ABIS = ("armeabi-v7a",)
 DEFAULT_ABIS = ",".join(SUPPORTED_ABIS)
 
 

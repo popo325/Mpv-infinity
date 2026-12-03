@@ -11,7 +11,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: Mpv∞-preview-pages
+  group: AmirrezaMPV-preview-pages
   cancel-in-progress: true
 
 jobs:
@@ -33,7 +33,7 @@ jobs:
         shell: bash
         env:
           EVENT_NAME: ${{ github.event_name }}
-          PREVIEW_MANIFEST_URL: https://riteshp2001.github.io/Mpv∞/latest.json
+          PREVIEW_MANIFEST_URL: https://riteshp2001.github.io/AmirrezaMPV/latest.json
         run: |
           set -euo pipefail
 
@@ -129,8 +129,8 @@ jobs:
       - name: Verify LGPL-only MPV runtimes
         if: steps.activity.outputs.should_build == 'true'
         run: |
-          python3 scripts/verify-mpv-aar-lgpl.py app/libs/mpvlib.aar --abis arm64-v8a,armeabi-v7a,x86,x86_64 --only-selected-abis --require-vulkan
-          python3 scripts/verify-mpv-aar-lgpl.py app/libs/mpvlib-no-vulkun.aar --abis arm64-v8a,armeabi-v7a,x86,x86_64 --only-selected-abis --forbid-vulkan
+          python3 scripts/verify-mpv-aar-lgpl.py app/libs/mpvlib.aar --abis armeabi-v7a --only-selected-abis --require-vulkan
+          python3 scripts/verify-mpv-aar-lgpl.py app/libs/mpvlib-no-vulkun.aar --abis armeabi-v7a --only-selected-abis --forbid-vulkan
 
       - name: Build selected preview APKs
         if: steps.activity.outputs.should_build == 'true'
@@ -181,7 +181,7 @@ jobs:
 
           preview_dir="app/build/outputs/apk/standard/preview"
           test -d "$preview_dir"
-          architectures=(universal arm64-v8a armeabi-v7a x86 x86_64)
+          architectures=(armeabi-v7a)
           for abi in "${architectures[@]}"; do
             sign_apk \
               "$preview_dir/app-standard-${abi}-preview-unsigned.apk" \
@@ -201,7 +201,7 @@ jobs:
       - name: Stage GitHub Pages preview site
         if: steps.activity.outputs.should_build == 'true'
         env:
-          SITE_BASE_URL: https://riteshp2001.github.io/Mpv∞
+          SITE_BASE_URL: https://riteshp2001.github.io/AmirrezaMPV
         shell: bash
         run: |
           set -euo pipefail
@@ -235,10 +235,7 @@ jobs:
 
           builds = [
               ("standard", "universal", "universal"),
-              ("standard", "arm64-v8a", "arm64-v8a"),
               ("standard", "armeabi-v7a", "armeabi-v7a"),
-              ("standard", "x86", "x86"),
-              ("standard", "x86_64", "x86_64"),
           ]
           if selected_flavor == "all":
               builds.extend([
@@ -252,7 +249,7 @@ jobs:
               if not source.is_file():
                   raise SystemExit(f"Missing signed APK for {public_name}: {source}")
 
-              name = f"Mpv∞-preview-r{commit_count}-{public_name}.apk"
+              name = f"AmirrezaMPV-preview-r{commit_count}-{public_name}.apk"
               destination = downloads_dir / name
               shutil.copy2(source, destination)
 
@@ -267,7 +264,7 @@ jobs:
 
           manifest = {
               "tag_name": f"preview-r{commit_count}",
-              "name": f"Mpv∞ Preview r{commit_count}",
+              "name": f"AmirrezaMPV Preview r{commit_count}",
               "body": (
                   f"{publication_mode.title()} preview from workflow run #{run_number}. "
                   f"Source commit: {source_sha[:7]}."
@@ -302,7 +299,7 @@ jobs:
         if: steps.activity.outputs.should_build == 'true'
         uses: actions/upload-artifact@v7
         with:
-          name: Mpv∞-preview-r${{ steps.metadata.outputs.commit_count }}
+          name: AmirrezaMPV-preview-r${{ steps.metadata.outputs.commit_count }}
           path: |
             site/downloads/*.apk
             site/latest.json

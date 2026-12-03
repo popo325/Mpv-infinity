@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="app_name" translatable="false">Mpv∞</string>
+  <string name="app_name" translatable="false">AmirrezaMPV</string>
   <string name="generic_reset">Mengatur ulang</string>
   <string name="generic_share">Membagikan</string>
   <string name="generic_confirm">Mengonfirmasi</string>
@@ -28,7 +28,7 @@
   <string name="pref_appearance_amoled_mode_title">AMOLED Mode Hitam</string>
   <string name="pref_appearance_amoled_mode_summary">Gunakan latar belakang hitam murni untuk tema gelap</string>
   <string name="pref_appearance_system_font_title">Gunakan font sistem</string>
-  <string name="pref_appearance_system_font_summary">Gunakan jenis huruf sistem Android di Mpv∞ alih-alih Google Sans Flex</string>
+  <string name="pref_appearance_system_font_summary">Gunakan jenis huruf sistem Android di AmirrezaMPV alih-alih Google Sans Flex</string>
   <string name="pref_appearance_material_you_title">Material You</string>
   <string name="pref_appearance_material_you_summary">Aktifkan warna dinamis</string>
   <string name="pref_appearance_material_you_summary_disabled">Hanya tersedia di Android 12 ke atas</string>
@@ -401,7 +401,7 @@
   <string name="pref_app_language_title">Bahasa</string>
   <string name="pref_app_language_system_default">Bawaan sistem</string>
   <string name="pref_app_language_restart_title">Diperlukan mulai ulang</string>
-  <string name="pref_app_language_restart_message">Mulai ulang Mpv∞ untuk menerapkan bahasa baru.</string>
+  <string name="pref_app_language_restart_message">Mulai ulang AmirrezaMPV untuk menerapkan bahasa baru.</string>
   <string name="pref_app_language_restart_now">Mulai ulang sekarang</string>
   <string name="pref_advanced_mpv_conf_storage_location">Pilih lokasi penyimpanan konfigurasi</string>
   <string name="pref_advanced_mpv_conf">Sunting mpv.conf</string>
@@ -669,7 +669,7 @@
   <string name="notification_repeat_all">Ulangi semuanya</string>
   <string name="notification_chapter_counter">Bab %1$d dari %2$d</string>
   <string name="notification_permission_denied">Izin notifikasi diperlukan untuk kontrol pemutaran latar belakang.</string>
-  <string name="notification_permission_disabled">Notifikasi dinonaktifkan untuk Mpv∞. Aktifkan mereka untuk menampilkan kontrol pemutaran.</string>
+  <string name="notification_permission_disabled">Notifikasi dinonaktifkan untuk AmirrezaMPV. Aktifkan mereka untuk menampilkan kontrol pemutaran.</string>
   <string name="notification_disabled_in_advanced_settings">Aktifkan notifikasi di Pengaturan Lanjutan untuk menggunakan pemutaran latar belakang.</string>
   <string name="pref_advanced_notification_style">Gaya pemberitahuan</string>
   <string name="pref_player_use_precise_seeking">Gunakan pencarian yang tepat</string>
@@ -1309,7 +1309,7 @@
   <string name="storage_permission_needed_desc">Berikan akses penyimpanan untuk menelusuri dan memutar media Anda.</string>
   <string name="storage_permission_grant">Berikan akses</string>
   <string name="pref_player_web_stream_links_title">Buka tautan situs streaming</string>
-  <string name="pref_player_web_stream_links_summary">Tawarkan Mpv∞ untuk tautan YouTube, Vimeo, Twitch, Odysee, dan Bilibili. Nonaktifkan agar aplikasi mereka sendiri yang menanganinya.</string>
+  <string name="pref_player_web_stream_links_summary">Tawarkan AmirrezaMPV untuk tautan YouTube, Vimeo, Twitch, Odysee, dan Bilibili. Nonaktifkan agar aplikasi mereka sendiri yang menanganinya.</string>
   <string name="player_unknown_video">Video Tidak Diketahui</string>
   <string name="ui_logcat">Logcat:</string>
   <string name="ui_home">Rumah</string>
@@ -1483,13 +1483,13 @@
   <string name="ui_allow_access">IZINKAN AKSES</string>
   <string name="ui_why_do_i_see_this">Mengapa saya melihat ini?</string>
   <string name="ui_why_this_permission_is_needed">Mengapa izin ini diperlukan</string>
-  <string name="ui_mpv_infinity_needs_access_to_your_video_files_to_provide_its_core_funct">Mpv∞ memerlukan akses ke file video Anda untuk menyediakan fungsionalitas intinya sebagai pemutar media.</string>
+  <string name="ui_mpv_infinity_needs_access_to_your_video_files_to_provide_its_core_funct">AmirrezaMPV memerlukan akses ke file video Anda untuk menyediakan fungsionalitas intinya sebagai pemutar media.</string>
   <string name="ui_the_permission_is_used_exclusively_for">Izin ini digunakan khusus untuk:</string>
   <string name="ui_discovering_and_displaying_your_video_files_n_playing_media_cont">• Menemukan dan menampilkan file video Anda\n• Memutar konten media\n• Memuat file subtitle</string>
-  <string name="ui_mpv_infinity_has_always_required_storage_access_permission_as_it_s_esse">Mpv∞ selalu memerlukan izin akses penyimpanan karena penting bagi aplikasi untuk menemukan semua file media dan subtitle di perangkat Anda, termasuk yang tidak didukung oleh sistem.</string>
+  <string name="ui_mpv_infinity_has_always_required_storage_access_permission_as_it_s_esse">AmirrezaMPV selalu memerlukan izin akses penyimpanan karena penting bagi aplikasi untuk menemukan semua file media dan subtitle di perangkat Anda, termasuk yang tidak didukung oleh sistem.</string>
   <string name="ui_however_due_to_a_change_in_security_policy_apps_built_for_androi">Namun, karena perubahan kebijakan keamanan, aplikasi yang dibuat untuk Android 11 dan yang lebih baru kini memerlukan izin tambahan untuk terus mengakses aplikasi yang sama.</string>
   <string name="ui_please_know_that_this_permission_is_only_used_for_the_auto_disco">Perlu diketahui bahwa izin ini hanya digunakan untuk penemuan otomatis file media/subtitle di perangkat Anda dan tidak akan mengizinkan kami mengakses file data pribadi yang disimpan oleh aplikasi lain dengan cara apa pun.</string>
-  <string name="ui_mpv_infinity_is_an_open_source_project_you_can_review_the_source_code_a">Mpv∞ adalah proyek yang tersedia sumber. Anda dapat meninjau kode sumber dan memverifikasi bagaimana izin digunakan dengan mengunjungi repositori GitHub kami di:</string>
+  <string name="ui_mpv_infinity_is_an_open_source_project_you_can_review_the_source_code_a">AmirrezaMPV adalah proyek yang tersedia sumber. Anda dapat meninjau kode sumber dan memverifikasi bagaimana izin digunakan dengan mengunjungi repositori GitHub kami di:</string>
   <string name="ui_be_rest_assured_your_privacy_is_our_utmost_priority_and_we_neith">Yakinlah, privasi Anda adalah prioritas utama kami, dan kami tidak mengakses file Anda untuk tujuan lain atau mentransfer atau menyimpannya ke server kami. Mereka tetap aman di perangkat Anda.</string>
   <string name="ui_app_permissions">Izin Aplikasi</string>
   <string name="ui_permissions_setup_subtitle">Konfigurasikan izin untuk mengaktifkan fitur inti dan pemutaran media.</string>
@@ -1588,7 +1588,7 @@
   <string name="ui_github">GitHub</string>
   <string name="ui_device_info">Info Perangkat</string>
   <string name="ui_buy_me_a_coffee">Belikan Aku Kopi</string>
-  <string name="ui_if_you_enjoy_mpv_infinity_consider_supporting_its_development_every_bit">Jika Anda menikmati Mpv∞, pertimbangkan untuk mendukung pengembangannya. Setiap sedikit membantu!</string>
+  <string name="ui_if_you_enjoy_mpv_infinity_consider_supporting_its_development_every_bit">Jika Anda menikmati AmirrezaMPV, pertimbangkan untuk mendukung pengembangannya. Setiap sedikit membantu!</string>
   <string name="ui_support_link">ID UPI</string>
   <string name="ui_zhinfinity_github">github.com/ZHINFINITY/Mpv-infinity</string>
   <string name="ui_visit_github">Kirim Cinta</string>
@@ -1598,7 +1598,7 @@
   <string name="ui_update_channel">Perbarui Saluran</string>
   <string name="ui_stable_releases">Stabil</string>
   <string name="ui_preview_builds">Pratinjau (Malam)</string>
-  <string name="ui_preview_builds_summary">Versi pratinjau adalah versi pengujian bertanda tangan yang diterbitkan dari perubahan Mpv∞ terbaru dan mungkin tidak stabil.</string>
+  <string name="ui_preview_builds_summary">Versi pratinjau adalah versi pengujian bertanda tangan yang diterbitkan dari perubahan AmirrezaMPV terbaru dan mungkin tidak stabil.</string>
   <string name="update_whats_new">Apa yang Baru</string>
   <string name="update_no_release_notes">Tidak ada catatan rilis yang disediakan.</string>
   <string name="update_ready_to_install">Siap untuk Menginstal</string>
@@ -1609,7 +1609,7 @@
   <string name="update_unknown_size">Ukuran tidak diketahui</string>
   <string name="update_beta_build_format">Beta r%1$d</string>
   <string name="ui_beta_badge_suffix">\u0020(Beta)</string>
-  <string name="ui_core_open_source_dependencies_used_by_mpv_infinity">Dependensi sumber terbuka inti yang digunakan oleh Mpv∞.</string>
+  <string name="ui_core_open_source_dependencies_used_by_mpv_infinity">Dependensi sumber terbuka inti yang digunakan oleh AmirrezaMPV.</string>
   <string name="ui_copy_upi_id">Salin ID UPI</string>
   <string name="ui_already_using_latest_version">Sudah menggunakan versi terbaru</string>
   <string name="ui_support_link_copied">ID UPI disalin!</string>
@@ -2064,7 +2064,7 @@
   <string name="seerr_approve">Menyetujui</string>
   <string name="seerr_decline">Menolak</string>
   <string name="seerr_delete">Menghapus</string>
-  <string name="seerr_play_in_jellyfin">Putar di Mpv∞</string>
+  <string name="seerr_play_in_jellyfin">Putar di AmirrezaMPV</string>
   <string name="seerr_open_in_jellyfin">Buka di Jellyfin</string>
   <string name="seerr_available_on_jellyfin">Tersedia di Perpustakaan</string>
   <string name="seerr_search_placeholder">Cari Seerr untuk film, acara…</string>

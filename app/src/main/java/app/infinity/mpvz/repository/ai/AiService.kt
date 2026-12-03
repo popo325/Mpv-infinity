@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -117,7 +117,7 @@ class AiService(
             AiModelInfo("openai/whisper-large-v3", "Whisper Large V3"),
           ),
         )
-      else -> Result.failure(IllegalArgumentException("$provider does not provide speech-to-text in Mpv∞"))
+      else -> Result.failure(IllegalArgumentException("$provider does not provide speech-to-text in AmirrezaMPV"))
     }
 
   suspend fun verifyKey(): Result<String> =

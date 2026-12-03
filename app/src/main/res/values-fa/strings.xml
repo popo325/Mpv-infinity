@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="app_name" translatable="false">Mpv∞</string>
+  <string name="app_name" translatable="false">AmirrezaMPV</string>
   <string name="generic_reset">تنظیم مجدد</string>
   <string name="generic_share">Share Share</string>
   <string name="generic_confirm">تایید</string>

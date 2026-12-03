@@ -2,8 +2,8 @@
 
 ## Bundled FFmpeg binaries
 
-The standalone arm64-v8a FFmpeg helper executables are packaged in
-`app/src/main/jniLibs/arm64-v8a` as `libffmpeg_exec.so` and
+The standalone armeabi-v7a FFmpeg helper executables are packaged in
+`app/src/main/jniLibs/armeabi-v7a` as `libffmpeg_exec.so` and
 `libffprobe_exec.so`. Their embedded configure strings include `--disable-gpl`
 and `--disable-nonfree`, and the FFmpeg libraries report **LGPL 2.1-or-later**.
 See `README.txt` and `COPYING.LGPLv2.1` for their build attribution and full

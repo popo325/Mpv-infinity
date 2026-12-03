@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -12,7 +12,7 @@ import androidx.compose.material3.Shapes
 import androidx.compose.ui.unit.dp
 
 /**
- * Mpv∞ expressive shape scale following Material 3 Expressive guidelines.
+ * AmirrezaMPV expressive shape scale following Material 3 Expressive guidelines.
  * 8-level scale from 4dp (chips) to 48dp (high-emphasis expressive containers).
  */
 val AppShapes =

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -345,7 +345,7 @@ internal fun DebugLogEntry.isMpvFlowDiagnostic(): Boolean =
 
 internal fun DebugLogEntry.isNativeMedia3FlowDiagnostic(): Boolean =
   tag.contains("MpvInfinityFlowVk", ignoreCase = true) ||
-    tag.contains("Mpv∞-Media3Flow", ignoreCase = true) ||
+    tag.contains("AmirrezaMPV-Media3Flow", ignoreCase = true) ||
     message.contains("component=native-media3", ignoreCase = true) ||
     message.contains("media3_flow_route", ignoreCase = true) ||
     message.contains("flow_summary", ignoreCase = true)
@@ -428,7 +428,7 @@ internal fun selectMpvFlowDiagnosticLines(logcat: String): String =
         "MPVFLOW_GPU_DIAGNOSTIC",
         "vf_mpvflow",
         "MpvInfinityFlowVk",
-        "Mpv∞-Media3Flow",
+        "AmirrezaMPV-Media3Flow",
         "media3_flow_route",
         "component=native-media3",
         "flow_summary",

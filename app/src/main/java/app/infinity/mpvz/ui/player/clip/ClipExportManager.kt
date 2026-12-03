@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -191,7 +191,7 @@ object ClipExportManager {
 
   private fun createTemporaryOutput(context: Context): File {
     val directory = File(context.cacheDir, "clips").apply { mkdirs() }
-    return File.createTempFile("Mpv∞-clip-", ".mp4", directory).apply { delete() }
+    return File.createTempFile("AmirrezaMPV-clip-", ".mp4", directory).apply { delete() }
   }
 
   private fun resolveSource(
@@ -261,7 +261,7 @@ object ClipExportManager {
         ContentValues().apply {
           put(MediaStore.Video.Media.DISPLAY_NAME, displayName)
           put(MediaStore.Video.Media.MIME_TYPE, "video/mp4")
-          put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/Mpv∞/Clips")
+          put(MediaStore.Video.Media.RELATIVE_PATH, "${Environment.DIRECTORY_MOVIES}/AmirrezaMPV/Clips")
           put(MediaStore.Video.Media.IS_PENDING, 1)
         }
       val uri =
@@ -289,8 +289,8 @@ object ClipExportManager {
     // storage access, fall back to the app's external Movies directory rather than losing output.
     val publicResult =
       runCatching {
-        val directory = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "Mpv∞/Clips")
-        check(directory.exists() || directory.mkdirs()) { "Unable to create Movies/Mpv∞/Clips" }
+        val directory = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_MOVIES), "AmirrezaMPV/Clips")
+        check(directory.exists() || directory.mkdirs()) { "Unable to create Movies/AmirrezaMPV/Clips" }
         val target = uniqueFile(directory, displayName)
         source.copyTo(target)
         source.delete()

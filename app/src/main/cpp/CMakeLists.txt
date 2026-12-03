@@ -2,7 +2,7 @@ cmake_minimum_required(VERSION 3.22.1)
 
 project("mpv_infinity_native" C CXX)
 
-# Release-only native optimization shared by Mpv-infinity-owned JNI/helper targets.
+# Release-only native optimization shared by AmirrezaMPV-owned JNI/helper targets.
 # Keep this scoped to our small native targets; the prebuilt mpvlib AARs are
 # optimized separately when their mpv/FFmpeg toolchain is built.
 set(MPV_INFINITY_NATIVE_RELEASE_COMPILE_OPTIONS

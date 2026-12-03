@@ -167,7 +167,7 @@ class Media3FlowVideoSink(
   private val appContext = context.applicationContext
   private val isDebuggable =
     (appContext.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
-  private val logTag = "Mpv∞-Media3Flow"
+  private val logTag = "AmirrezaMPV-Media3Flow"
   private val displayHz = displayRefreshRate(appContext)
   @Volatile private var targetFps = effectiveMpvFlowTargetFps(requestedTargetFps, displayHz)
   @Volatile private var interpolationEnabled = initialInterpolationEnabled

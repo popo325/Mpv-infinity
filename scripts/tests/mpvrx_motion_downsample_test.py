@@ -122,7 +122,7 @@ void main() {{
     imageStore(target, ivec2(gl_GlobalInvocationID.xy), color);
 }}
 """
-    with tempfile.TemporaryDirectory(prefix="mpv-infinity-downsample-glsl-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="AmirrezaMPV-downsample-glsl-") as tmp:
         shader_path = Path(tmp) / "downsample.comp"
         output_path = Path(tmp) / "downsample.spv"
         shader_path.write_text(shader, encoding="utf-8")
@@ -154,7 +154,7 @@ def check_pinned_source(mpv_dir: Path) -> None:
         assert patched == source, "the prepared downsample patch must remain unchanged"
     assert patched.count(PATCHED_BLOCK) == 1
     assert patched.count("mp_motion_create(p->gpu, 480);") == source.count("mp_motion_create(p->gpu, 480);")
-    with tempfile.TemporaryDirectory(prefix="mpv-infinity-downsample-optin-") as tmp:
+    with tempfile.TemporaryDirectory(prefix="AmirrezaMPV-downsample-optin-") as tmp:
         candidate = Path(tmp) / "motion.c"
         candidate.write_text(source, encoding="utf-8")
         if already_patched:
@@ -191,7 +191,7 @@ def main() -> None:
     check_glsl_compile()
     if args.mpv_dir:
         check_pinned_source(args.mpv_dir)
-    print("Mpv-infinity downsample candidate passed bounded-tap, phase-stability, ramp/DC, shader-compile, idempotence, and source guards")
+    print("AmirrezaMPV downsample candidate passed bounded-tap, phase-stability, ramp/DC, shader-compile, idempotence, and source guards")
 
 
 if __name__ == "__main__":

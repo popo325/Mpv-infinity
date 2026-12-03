@@ -27,7 +27,6 @@ concurrency:
 
 env:
   SELECTED_FLAVOR: ${{ inputs.build_flavor || 'standard' }}
-  ARM64_ONLY: ${{ github.event_name == 'pull_request' || github.ref == 'refs/heads/fix/native-local-direct-source-4ef92fe' }}
 
 jobs:
   host-vulkan-motion:
@@ -84,12 +83,12 @@ jobs:
           set -euo pipefail
           test "$(git -C vulkan-headers rev-parse HEAD)" = "a4f8ada9f4f97c45b8c89c57997be9cebaae65d2"
           test "$(awk '/^#define VK_HEADER_VERSION / { print $3 }' vulkan-headers/include/vulkan/vulkan_core.h)" = "328"
-          test -e /usr/lib/x86_64-linux-gnu/libvulkan.so
+          test -e /usr/lib/x86-linux-gnu/libvulkan.so
           mkdir -p "$RUNNER_TEMP/vulkan-sdk/lib/pkgconfig"
           cat > "$RUNNER_TEMP/vulkan-sdk/lib/pkgconfig/vulkan.pc" <<EOF
           prefix=/usr
           includedir=$GITHUB_WORKSPACE/vulkan-headers/include
-          libdir=/usr/lib/x86_64-linux-gnu
+          libdir=/usr/lib/x86-linux-gnu
           Name: Vulkan
           Description: Pinned Vulkan 1.4.328 headers with the system loader
           Version: 1.4.328
@@ -163,14 +162,9 @@ jobs:
           python3 scripts/tests/project_license_test.py
           python3 scripts/tests/permission_only_license_test.py
           python3 scripts/tests/third_party_source_test.py
-          python3 scripts/tests/media3_decoder_ffmpeg_variant_test.py
-          python3 scripts/tests/mpvflow_pair_ghost_runner_test.py
 
-      - name: Test Media3Flow Vulkan and staged asset contracts
         run: |
-          python3 scripts/tests/media3flow_gpu_shader_test.py
           python3 scripts/tests/mpv_asset_staging_contract_test.py
-          python3 scripts/tests/mpvflow_meson_probe_test.py
 
       - name: Generate build metadata
         shell: bash
@@ -205,7 +199,7 @@ jobs:
         run: python3 scripts/tests/download_validator_migration_test.py
 
       - name: Run Standard debug JVM regression tests
-        run: ./gradlew :app:testStandardDebugUnitTest -PtargetAbi=arm64-v8a --stacktrace --no-daemon --max-workers=2
+        run: ./gradlew :app:testStandardDebugUnitTest -PtargetAbi=armeabi-v7a --stacktrace --no-daemon --max-workers=2
 
       - name: Upload download validation evidence
         if: always()
@@ -219,15 +213,14 @@ jobs:
 
       - name: Verify LGPL-only MPV runtimes
         run: |
-          python3 scripts/verify-mpv-aar-lgpl.py app/libs/mpvlib.aar --abis arm64-v8a,armeabi-v7a,x86,x86_64 --only-selected-abis --require-vulkan
-          python3 scripts/verify-mpv-aar-lgpl.py app/libs/mpvlib-no-vulkun.aar --abis arm64-v8a,armeabi-v7a,x86,x86_64 --only-selected-abis --forbid-vulkan
+          python3 scripts/verify-mpv-aar-lgpl.py app/libs/mpvlib.aar --abis armeabi-v7a --only-selected-abis --require-vulkan
+          python3 scripts/verify-mpv-aar-lgpl.py app/libs/mpvlib-no-vulkun.aar --abis armeabi-v7a --only-selected-abis --forbid-vulkan
 
       - name: Build selected release APKs
         shell: bash
         run: |
           set -euo pipefail
-          gradle_abi_args=()
-          if [[ "$ARM64_ONLY" == "true" ]]; then gradle_abi_args=(-PtargetAbi=arm64-v8a); fi
+          gradle_abi_args=(-PtargetAbi=armeabi-v7a)
           if [[ "$SELECTED_FLAVOR" == "all" || "$SELECTED_FLAVOR" == "standard" ]]; then
             ./gradlew assembleStandardRelease "${gradle_abi_args[@]}" --stacktrace --no-daemon --max-workers=2
           fi
@@ -280,7 +273,7 @@ jobs:
           if [[ "$SELECTED_FLAVOR" == "all" || "$SELECTED_FLAVOR" == "standard" ]]; then
             release_dir="app/build/outputs/apk/standard/release"
             test -d "$release_dir"
-            if [[ "$ARM64_ONLY" == "true" ]]; then architectures=(arm64-v8a); else architectures=(universal arm64-v8a armeabi-v7a x86 x86_64); fi
+            architectures=(armeabi-v7a)
             for abi in "${architectures[@]}"; do
               sign_apk \
                 "$release_dir/app-standard-${abi}-release-unsigned.apk" \
@@ -305,7 +298,7 @@ jobs:
           set -euo pipefail
           if [[ "$SELECTED_FLAVOR" == "all" || "$SELECTED_FLAVOR" == "standard" ]]; then
             release_dir="app/build/outputs/apk/standard/release"
-            if [[ "$ARM64_ONLY" == "true" ]]; then architectures=(arm64-v8a); else architectures=(universal arm64-v8a armeabi-v7a x86 x86_64); fi
+            architectures=(armeabi-v7a)
             for abi in "${architectures[@]}"; do
               if ! compgen -G "$release_dir/app-standard-${abi}-release*.apk" >/dev/null; then
                 echo "No standard release APK found for $abi"
@@ -328,18 +321,8 @@ jobs:
             fi
           fi
 
-      - name: Upload arm64-v8a APK
-        if: ${{ env.SELECTED_FLAVOR == 'all' || env.SELECTED_FLAVOR == 'standard' }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: app-standard-arm64-v8a-release-${{ env.SHORT_SHA }}
-          path: app/build/outputs/apk/standard/release/app-standard-arm64-v8a-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
-
       - name: Upload armeabi-v7a APK
-        if: ${{ env.ARM64_ONLY != 'true' && (env.SELECTED_FLAVOR == 'all' || env.SELECTED_FLAVOR == 'standard') }}
+        if: ${{ env.SELECTED_FLAVOR == 'all' || env.SELECTED_FLAVOR == 'standard' }}
         uses: actions/upload-artifact@v7
         with:
           name: app-standard-armeabi-v7a-release-${{ env.SHORT_SHA }}
@@ -349,7 +332,7 @@ jobs:
           compression-level: 0
 
       - name: Upload universal APK
-        if: ${{ env.ARM64_ONLY != 'true' && (env.SELECTED_FLAVOR == 'all' || env.SELECTED_FLAVOR == 'standard') }}
+        if: ${{ env.SELECTED_FLAVOR == 'all' || env.SELECTED_FLAVOR == 'standard' }}
         uses: actions/upload-artifact@v7
         with:
           name: app-standard-universal-release-${{ env.SHORT_SHA }}
@@ -358,25 +341,7 @@ jobs:
           retention-days: 14
           compression-level: 0
 
-      - name: Upload x86 APK
-        if: ${{ env.ARM64_ONLY != 'true' && (env.SELECTED_FLAVOR == 'all' || env.SELECTED_FLAVOR == 'standard') }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: app-standard-x86-release-${{ env.SHORT_SHA }}
-          path: app/build/outputs/apk/standard/release/app-standard-x86-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
 
-      - name: Upload x86_64 APK
-        if: ${{ env.ARM64_ONLY != 'true' && (env.SELECTED_FLAVOR == 'all' || env.SELECTED_FLAVOR == 'standard') }}
-        uses: actions/upload-artifact@v7
-        with:
-          name: app-standard-x86_64-release-${{ env.SHORT_SHA }}
-          path: app/build/outputs/apk/standard/release/app-standard-x86_64-release*.apk
-          if-no-files-found: error
-          retention-days: 14
-          compression-level: 0
 
       - name: Upload non-Vulkan universal APK
         if: ${{ env.SELECTED_FLAVOR == 'all' || env.SELECTED_FLAVOR == 'no_vulkan' }}

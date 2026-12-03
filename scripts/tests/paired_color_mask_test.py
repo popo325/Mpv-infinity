@@ -167,7 +167,7 @@ void main() {{ imageStore(output_image, ivec2(0), run_resolver()); }}
         if result.returncode != 0:
             raise AssertionError(f"GLSL rejected the selective contour resolver:\n{result.stdout}\n{result.stderr}")
         assert spirv_path.is_file() and spirv_path.stat().st_size > 0
-    print("Mpv-infinity selective contour resolver GLSL compiled to Vulkan SPIR-V")
+    print("AmirrezaMPV selective contour resolver GLSL compiled to Vulkan SPIR-V")
 
 
 def verify_reprepare_cycle(source: str) -> None:
@@ -391,7 +391,7 @@ def main() -> None:
 
     compile_resolver(patched)
     print(
-        "Mpv-infinity selective contour checks passed: zero-conflict 0.03/0.035 stays on the old blend; "
+        "AmirrezaMPV selective contour checks passed: zero-conflict 0.03/0.035 stays on the old blend; "
         f"all targets {TARGET_FPS_OPTIONS} passed {phase_cases} source/display phase cases with local support splits; "
         "severe false contours are suppressed and clean pans, balanced texture, partial support and unchanged pixels are preserved"
     )

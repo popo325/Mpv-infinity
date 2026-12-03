@@ -1,13 +1,30 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
 package app.infinity.mpvz.ui.player
 
 internal object RendererBackendPolicy {
+  /**
+   * 32-bit Android processes have a materially smaller native address space and are the least
+   * tested target for the gpu-next/SurfaceTexture path. Keep them on legacy GPU/OpenGL while
+   * retaining MediaCodec copy-mode.
+   */
+  fun shouldUseGpuNext(
+    userEnabled: Boolean,
+    flowRequiresGpuNext: Boolean,
+    processIs64Bit: Boolean,
+  ): Boolean = processIs64Bit && (userEnabled || flowRequiresGpuNext)
+
+  /** Frame interpolation owns several native/GPU frame slots; do not opt it into 32-bit yet. */
+  fun shouldEnableFrameInterpolation(
+    requested: Boolean,
+    processIs64Bit: Boolean,
+  ): Boolean = requested && processIs64Bit
+
   fun canUseVulkan(
     buildIncludesVulkan: Boolean,
     deviceSupportsVulkan: Boolean,

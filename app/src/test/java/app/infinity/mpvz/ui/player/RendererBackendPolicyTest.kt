@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 package app.infinity.mpvz.ui.player
@@ -9,6 +9,44 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class RendererBackendPolicyTest {
+  @Test
+  fun 32BitProcessNeverUsesGpuNextOrFrameInterpolation() {
+    assertEquals(
+      false,
+      RendererBackendPolicy.shouldUseGpuNext(
+        userEnabled = true,
+        flowRequiresGpuNext = true,
+        processIs64Bit = false,
+      ),
+    )
+    assertEquals(
+      false,
+      RendererBackendPolicy.shouldEnableFrameInterpolation(
+        requested = true,
+        processIs64Bit = false,
+      ),
+    )
+  }
+
+  @Test
+  fun 64BitProcessPreservesOptInAdvancedRenderer() {
+    assertEquals(
+      true,
+      RendererBackendPolicy.shouldUseGpuNext(
+        userEnabled = true,
+        flowRequiresGpuNext = false,
+        processIs64Bit = true,
+      ),
+    )
+    assertEquals(
+      true,
+      RendererBackendPolicy.shouldEnableFrameInterpolation(
+        requested = true,
+        processIs64Bit = true,
+      ),
+    )
+  }
+
   @Test
   fun directGpuFlowRequiresGpuNextWithVulkan() {
     assertEquals(true, RendererBackendPolicy.canUseDirectGpuFlow("gpu-next", "vulkan"))

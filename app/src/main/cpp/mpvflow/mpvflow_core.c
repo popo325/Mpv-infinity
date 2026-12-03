@@ -1,9 +1,9 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  *
- * Clean-room block-motion interpolation core for Mpv∞. This is a compact
+ * Clean-room block-motion interpolation core for AmirrezaMPV. This is a compact
  * reference implementation, not a production-optimized or exact SVPFlow clone.
  */
 #include "mpvflow_core.h"

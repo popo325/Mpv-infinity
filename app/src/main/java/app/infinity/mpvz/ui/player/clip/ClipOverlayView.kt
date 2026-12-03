@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -595,7 +595,7 @@ class ClipOverlayView @JvmOverloads constructor(
   private fun dp(value: Int): Int = (value * resources.displayMetrics.density).roundToInt()
 
   companion object {
-    private const val OVERLAY_TAG = "Mpv∞_clip_overlay"
+    private const val OVERLAY_TAG = "AmirrezaMPV_clip_overlay"
     private const val STATE_POLL_MS = 250L
     private const val DEFAULT_CLIP_SECONDS = 10.0
     private const val CROP_PILL_WIDTH_DP = 97

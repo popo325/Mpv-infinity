@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -574,7 +574,7 @@ object CodecCapabilitiesScreen : Screen {
 
     val copyReportToClipboard = {
       val sb = StringBuilder()
-      sb.appendLine("=== Mpv∞ Hardware vs Software Codec Diagnostics ===")
+      sb.appendLine("=== AmirrezaMPV Hardware vs Software Codec Diagnostics ===")
       sb.appendLine("Device: ${Build.MANUFACTURER} ${Build.MODEL} (Android ${Build.VERSION.RELEASE}, API ${Build.VERSION.SDK_INT})")
       sb.appendLine("Decoders: $hwCount Hardware Accelerated, $swCount Software Fallback ($videoCount Video, $audioCount Audio)")
       sb.appendLine()

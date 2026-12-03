@@ -1,6 +1,6 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 #ifndef MPV_INFINITY_MPVFLOW_VISIBILITY_H

@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build-arm64-debug:
-    name: Build Standard arm64-v8a Debug APK
+    name: Build Standard armeabi-v7a Debug APK
     runs-on: ubuntu-latest
     timeout-minutes: 90
 
@@ -46,17 +46,17 @@ jobs:
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
-      - name: Build only Standard arm64-v8a Debug
-        run: ./gradlew :app:assembleStandardDebug -PtargetAbi=arm64-v8a --no-daemon --max-workers=2 --stacktrace
+      - name: Build only Standard armeabi-v7a Debug
+        run: ./gradlew :app:assembleStandardDebug -PtargetAbi=armeabi-v7a --no-daemon --max-workers=2 --stacktrace
 
       - name: Verify only the requested APK is present
         shell: bash
         run: |
           set -euo pipefail
           output_dir="app/build/outputs/apk/standard/debug"
-          apk="$output_dir/app-standard-arm64-v8a-debug.apk"
+          apk="$output_dir/app-standard-armeabi-v7a-debug.apk"
           test -f "$apk"
-          if find "$output_dir" -maxdepth 1 -type f -name '*.apk' ! -name 'app-standard-arm64-v8a-debug.apk' | grep -q .; then
+          if find "$output_dir" -maxdepth 1 -type f -name '*.apk' ! -name 'app-standard-armeabi-v7a-debug.apk' | grep -q .; then
             echo 'Unexpected additional APK output:'
             find "$output_dir" -maxdepth 1 -type f -name '*.apk' -print
             exit 1
@@ -67,9 +67,9 @@ jobs:
       - name: Upload private CI artifact for device testing
         uses: actions/upload-artifact@v4
         with:
-          name: mpv-infinity-music-jellyfin-standard-arm64-debug-${{ github.sha }}
+          name: AmirrezaMPV-music-jellyfin-standard-arm64-debug-${{ github.sha }}
           path: |
-            app/build/outputs/apk/standard/debug/app-standard-arm64-v8a-debug.apk
+            app/build/outputs/apk/standard/debug/app-standard-armeabi-v7a-debug.apk
             app/build/outputs/apk/standard/debug/SHA256SUMS.txt
           if-no-files-found: error
           retention-days: 7

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -873,7 +873,7 @@ val DatabaseModule =
     single<MpvInfinityDatabase> {
       val context = androidContext()
       Room
-        .databaseBuilder(context, MpvInfinityDatabase::class.java, "Mpv∞.db")
+        .databaseBuilder(context, MpvInfinityDatabase::class.java, "AmirrezaMPV.db")
         .setJournalMode(RoomDatabase.JournalMode.WRITE_AHEAD_LOGGING)
         .addMigrations(
           MIGRATION_1_2,

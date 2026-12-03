@@ -1,5 +1,6 @@
 package app.infinity.mpvz.ui.player
 
+import android.app.ActivityManager
 import android.content.Context
 import android.net.Uri
 import android.os.Handler
@@ -75,9 +76,15 @@ private object NativeMedia3Cache {
   @Volatile private var cache: SimpleCache? = null
   @Synchronized
   fun get(context: Context): SimpleCache {
+    val memoryClassMb =
+      (context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager)?.memoryClass ?: 128
+    // Keep the disk cache proportional to the process budget. The old fixed 512 MiB
+    // cache was excessive for Android 10 devices with a 32-bit userspace.
+    val maxCacheBytes =
+      (memoryClassMb.coerceIn(64, 256) * 1024L * 1024L / 2).coerceIn(64L * 1024L * 1024L, 128L * 1024L * 1024L)
     return cache ?: SimpleCache(
       java.io.File(context.applicationContext.cacheDir, "media3-native-cache"),
-      LeastRecentlyUsedCacheEvictor(512L * 1024L * 1024L),
+      LeastRecentlyUsedCacheEvictor(maxCacheBytes),
       StandaloneDatabaseProvider(context.applicationContext),
     ).also { cache = it }
   }
@@ -266,7 +273,7 @@ class NativeMedia3Engine internal constructor(
   private val playerFactoryForTesting: ((Context, DefaultTrackSelector) -> ExoPlayer)? = null,
 ) {
   private val appContext = context.applicationContext
-  private val logTag = "Mpv∞-Media3"
+  private val logTag = "AmirrezaMPV-Media3"
   private val media3FlowDebugSettings =
     Media3FlowDebugSettingsPolicy.effective(
       debugBuild = BuildConfig.DEBUG,
@@ -375,17 +382,16 @@ class NativeMedia3Engine internal constructor(
     .setLoadControl(
       DefaultLoadControl.Builder()
         .setBufferDurationsMs(
-          // Keep a deeper backstop of buffered media for online streams: 10s of network jitter
-          // on a fluctuating CDN connection is enough to force a rebuffer with the old floor.
-          30_000,
-          180_000,
-          1_000,
-          3_000,
+          // Bound startup buffering on 32-bit devices while retaining a useful network backstop.
+          15_000,
+          90_000,
+          750,
+          2_000,
         )
         .setBackBuffer(10_000, false)
         // Keep a bounded amount of compressed media buffered; the disk cache handles repeated
         // network reads without forcing a large memory buffer on 4K HDR devices.
-        .setTargetBufferBytes(128 * 1024 * 1024)
+        .setTargetBufferBytes(32 * 1024 * 1024)
         .setPrioritizeTimeOverSizeThresholds(true)
         .build(),
     )
@@ -613,7 +619,7 @@ class NativeMedia3Engine internal constructor(
         val flowFormatEligible = flowSink?.isPreflightAvailable() == true &&
           Media3FlowVideoSink.supportsFormat(format, flowInterpolationEnabled)
         android.util.Log.i(
-          "Mpv∞-Media3Flow",
+          "AmirrezaMPV-Media3Flow",
           "MPVFLOW_DIAGNOSTIC component=native-media3 event=video_input_format " +
             "mime=${format.sampleMimeType ?: "unknown"} codecs=${format.codecs ?: "unknown"} " +
             "resolution=${format.width}x${format.height} " +

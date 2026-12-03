@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="app_name" translatable="false">Mpv∞</string>
+  <string name="app_name" translatable="false">AmirrezaMPV</string>
   <string name="generic_reset">Cài lại</string>
   <string name="generic_share">Chia sẻ</string>
   <string name="generic_confirm">Xác nhận</string>
@@ -28,7 +28,7 @@
   <string name="pref_appearance_amoled_mode_title">Chế độ đen AMOLED</string>
   <string name="pref_appearance_amoled_mode_summary">Sử dụng nền đen thuần túy cho chủ đề tối</string>
   <string name="pref_appearance_system_font_title">Sử dụng phông chữ hệ thống</string>
-  <string name="pref_appearance_system_font_summary">Sử dụng kiểu chữ hệ thống Android trên Mpv∞ thay vì Google Sans Flex</string>
+  <string name="pref_appearance_system_font_summary">Sử dụng kiểu chữ hệ thống Android trên AmirrezaMPV thay vì Google Sans Flex</string>
   <string name="pref_appearance_material_you_title">Material You</string>
   <string name="pref_appearance_material_you_summary">Bật màu động</string>
   <string name="pref_appearance_material_you_summary_disabled">Chỉ có trên Android 12 trở lên</string>
@@ -401,7 +401,7 @@
   <string name="pref_app_language_title">Ngôn ngữ</string>
   <string name="pref_app_language_system_default">Mặc định hệ thống</string>
   <string name="pref_app_language_restart_title">Yêu cầu khởi động lại</string>
-  <string name="pref_app_language_restart_message">Khởi động lại Mpv∞ để áp dụng ngôn ngữ mới.</string>
+  <string name="pref_app_language_restart_message">Khởi động lại AmirrezaMPV để áp dụng ngôn ngữ mới.</string>
   <string name="pref_app_language_restart_now">Khởi động lại ngay bây giờ</string>
   <string name="pref_advanced_mpv_conf_storage_location">Chọn vị trí lưu trữ cấu hình</string>
   <string name="pref_advanced_mpv_conf">Chỉnh sửa mpv.conf</string>
@@ -669,7 +669,7 @@
   <string name="notification_repeat_all">Lặp lại tất cả</string>
   <string name="notification_chapter_counter">Chương %1$d của %2$d</string>
   <string name="notification_permission_denied">Cần có quyền thông báo để điều khiển phát lại trong nền.</string>
-  <string name="notification_permission_disabled">Thông báo bị tắt đối với Mpv∞. Cho phép chúng hiển thị các điều khiển phát lại.</string>
+  <string name="notification_permission_disabled">Thông báo bị tắt đối với AmirrezaMPV. Cho phép chúng hiển thị các điều khiển phát lại.</string>
   <string name="notification_disabled_in_advanced_settings">Bật thông báo trong Cài đặt nâng cao để sử dụng tính năng phát lại trong nền.</string>
   <string name="pref_advanced_notification_style">Kiểu thông báo</string>
   <string name="pref_player_use_precise_seeking">Sử dụng tìm kiếm chính xác</string>
@@ -1309,7 +1309,7 @@
   <string name="storage_permission_needed_desc">Cấp quyền truy cập bộ nhớ để duyệt và phát phương tiện của bạn.</string>
   <string name="storage_permission_grant">Cấp quyền truy cập</string>
   <string name="pref_player_web_stream_links_title">Mở liên kết trang web phát trực tuyến</string>
-  <string name="pref_player_web_stream_links_summary">Cung cấp Mpv∞ cho các liên kết YouTube, Vimeo, Twitch, Odysee và Bilibili. Tắt để cho phép ứng dụng của riêng họ xử lý chúng.</string>
+  <string name="pref_player_web_stream_links_summary">Cung cấp AmirrezaMPV cho các liên kết YouTube, Vimeo, Twitch, Odysee và Bilibili. Tắt để cho phép ứng dụng của riêng họ xử lý chúng.</string>
   <string name="player_unknown_video">Video không xác định</string>
   <string name="ui_logcat">Nhật ký:</string>
   <string name="ui_home">Trang chủ</string>
@@ -1483,13 +1483,13 @@
   <string name="ui_allow_access">CHO PHÉP TRUY CẬP</string>
   <string name="ui_why_do_i_see_this">Tại sao tôi thấy điều này?</string>
   <string name="ui_why_this_permission_is_needed">Tại sao cần có sự cho phép này</string>
-  <string name="ui_mpv_infinity_needs_access_to_your_video_files_to_provide_its_core_funct">Mpv∞ cần quyền truy cập vào các tệp video của bạn để cung cấp chức năng cốt lõi của nó như một trình phát đa phương tiện.</string>
+  <string name="ui_mpv_infinity_needs_access_to_your_video_files_to_provide_its_core_funct">AmirrezaMPV cần quyền truy cập vào các tệp video của bạn để cung cấp chức năng cốt lõi của nó như một trình phát đa phương tiện.</string>
   <string name="ui_the_permission_is_used_exclusively_for">Sự cho phép được sử dụng riêng cho:</string>
   <string name="ui_discovering_and_displaying_your_video_files_n_playing_media_cont">• Khám phá và hiển thị các tệp video của bạn\n→ Phát nội dung đa phương tiện\n→ Đang tải tệp phụ đề</string>
-  <string name="ui_mpv_infinity_has_always_required_storage_access_permission_as_it_s_esse">Mpv∞ luôn yêu cầu quyền truy cập bộ nhớ vì ứng dụng cần phải tìm tất cả các tệp phương tiện và phụ đề trên thiết bị của bạn, bao gồm cả những tệp không được hệ thống hỗ trợ.</string>
+  <string name="ui_mpv_infinity_has_always_required_storage_access_permission_as_it_s_esse">AmirrezaMPV luôn yêu cầu quyền truy cập bộ nhớ vì ứng dụng cần phải tìm tất cả các tệp phương tiện và phụ đề trên thiết bị của bạn, bao gồm cả những tệp không được hệ thống hỗ trợ.</string>
   <string name="ui_however_due_to_a_change_in_security_policy_apps_built_for_androi">Tuy nhiên, do có sự thay đổi trong chính sách bảo mật, các ứng dụng được xây dựng cho Android 11 trở lên hiện yêu cầu quyền bổ sung để tiếp tục truy cập tương tự.</string>
   <string name="ui_please_know_that_this_permission_is_only_used_for_the_auto_disco">Xin lưu ý rằng quyền này chỉ được sử dụng để tự động phát hiện các tệp phương tiện/phụ đề trên thiết bị của bạn và sẽ không cho phép chúng tôi truy cập các tệp dữ liệu riêng tư được lưu trữ bởi các ứng dụng khác theo bất kỳ cách nào.</string>
-  <string name="ui_mpv_infinity_is_an_open_source_project_you_can_review_the_source_code_a">Mpv∞ là một dự án có sẵn nguồn. Bạn có thể xem lại mã nguồn và xác minh cách sử dụng quyền bằng cách truy cập kho lưu trữ GitHub của chúng tôi tại:</string>
+  <string name="ui_mpv_infinity_is_an_open_source_project_you_can_review_the_source_code_a">AmirrezaMPV là một dự án có sẵn nguồn. Bạn có thể xem lại mã nguồn và xác minh cách sử dụng quyền bằng cách truy cập kho lưu trữ GitHub của chúng tôi tại:</string>
   <string name="ui_be_rest_assured_your_privacy_is_our_utmost_priority_and_we_neith">Hãy yên tâm, quyền riêng tư của bạn là ưu tiên hàng đầu của chúng tôi và chúng tôi không truy cập các tệp của bạn cho các mục đích khác cũng như không chuyển hoặc lưu trữ chúng vào máy chủ của chúng tôi. Chúng vẫn an toàn trên thiết bị của bạn.</string>
   <string name="ui_app_permissions">Quyền ứng dụng</string>
   <string name="ui_permissions_setup_subtitle">Định cấu hình quyền để kích hoạt các tính năng cốt lõi và phát lại phương tiện.</string>
@@ -1588,7 +1588,7 @@
   <string name="ui_github">GitHub</string>
   <string name="ui_device_info">Thông tin thiết bị</string>
   <string name="ui_buy_me_a_coffee">Mua cho tôi một ly cà phê</string>
-  <string name="ui_if_you_enjoy_mpv_infinity_consider_supporting_its_development_every_bit">Nếu bạn thích Mpv∞, hãy cân nhắc việc hỗ trợ sự phát triển của nó. Mỗi chút đều giúp ích!</string>
+  <string name="ui_if_you_enjoy_mpv_infinity_consider_supporting_its_development_every_bit">Nếu bạn thích AmirrezaMPV, hãy cân nhắc việc hỗ trợ sự phát triển của nó. Mỗi chút đều giúp ích!</string>
   <string name="ui_support_link">ID UPI</string>
   <string name="ui_zhinfinity_github">github.com/ZHINFINITY/Mpv-infinity</string>
   <string name="ui_visit_github">Gửi tình yêu</string>
@@ -1598,7 +1598,7 @@
   <string name="ui_update_channel">Cập nhật kênh</string>
   <string name="ui_stable_releases">Ổn định</string>
   <string name="ui_preview_builds">Xem trước (Hàng đêm)</string>
-  <string name="ui_preview_builds_summary">Bản dựng xem trước là phiên bản thử nghiệm đã ký được xuất bản từ những thay đổi Mpv∞ mới nhất và có thể không ổn định.</string>
+  <string name="ui_preview_builds_summary">Bản dựng xem trước là phiên bản thử nghiệm đã ký được xuất bản từ những thay đổi AmirrezaMPV mới nhất và có thể không ổn định.</string>
   <string name="update_whats_new">Có gì mới</string>
   <string name="update_no_release_notes">Không có ghi chú phát hành được cung cấp.</string>
   <string name="update_ready_to_install">Sẵn sàng để cài đặt</string>
@@ -1609,7 +1609,7 @@
   <string name="update_unknown_size">Kích thước không xác định</string>
   <string name="update_beta_build_format">Beta r%1$d</string>
   <string name="ui_beta_badge_suffix">\u0020(Thử nghiệm)</string>
-  <string name="ui_core_open_source_dependencies_used_by_mpv_infinity">Các phần phụ thuộc nguồn mở cốt lõi được sử dụng bởi Mpv∞.</string>
+  <string name="ui_core_open_source_dependencies_used_by_mpv_infinity">Các phần phụ thuộc nguồn mở cốt lõi được sử dụng bởi AmirrezaMPV.</string>
   <string name="ui_copy_upi_id">Sao chép ID UPI</string>
   <string name="ui_already_using_latest_version">Đã sử dụng phiên bản mới nhất</string>
   <string name="ui_support_link_copied">ID UPI đã được sao chép!</string>
@@ -2064,7 +2064,7 @@
   <string name="seerr_approve">Phê duyệt</string>
   <string name="seerr_decline">Từ chối</string>
   <string name="seerr_delete">Xóa</string>
-  <string name="seerr_play_in_jellyfin">Phát trong Mpv∞</string>
+  <string name="seerr_play_in_jellyfin">Phát trong AmirrezaMPV</string>
   <string name="seerr_open_in_jellyfin">Mở trong Jellyfin</string>
   <string name="seerr_available_on_jellyfin">Có sẵn trong Thư viện</string>
   <string name="seerr_search_placeholder">Tìm kiếm Seerr để tìm phim, chương trình…</string>

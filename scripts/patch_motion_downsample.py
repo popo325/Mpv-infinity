@@ -83,9 +83,9 @@ def main() -> None:
     args = parser.parse_args()
     changed = apply_patch(args.motion_source)
     print(
-        "Applied bounded Mpv-infinity motion-analysis downsample antialiasing"
+        "Applied bounded AmirrezaMPV motion-analysis downsample antialiasing"
         if changed
-        else "Bounded Mpv-infinity motion-analysis downsample antialiasing is already applied"
+        else "Bounded AmirrezaMPV motion-analysis downsample antialiasing is already applied"
     )
 
 

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -58,7 +58,7 @@ class NetworkCredentialCipher(
   fun isEncrypted(storedValue: String): Boolean = storedValue.startsWith(PREFIX)
 
   companion object {
-    private const val PREFIX = "Mpv∞-credential:v1:"
+    private const val PREFIX = "AmirrezaMPV-credential:v1:"
     private const val TRANSFORMATION = "AES/GCM/NoPadding"
     private const val GCM_IV_BYTES = 12
     private const val GCM_TAG_BYTES = 16
@@ -72,7 +72,7 @@ class NetworkCredentialCipher(
 /** Supplies the app-only AES key. Android Keystore keys are intentionally excluded from backups. */
 object AndroidNetworkCredentialKey {
   private const val KEYSTORE = "AndroidKeyStore"
-  private const val KEY_ALIAS = "Mpv∞.network-credentials.v1"
+  private const val KEY_ALIAS = "AmirrezaMPV.network-credentials.v1"
 
   @Synchronized
   fun getOrCreate(): SecretKey {

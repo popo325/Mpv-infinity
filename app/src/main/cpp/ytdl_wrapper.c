@@ -19,9 +19,20 @@ int main(int argc, char *argv[]) {
     char *python_lib = getenv("YTDL_PYTHON");
     char *script_path = getenv("YTDL_SCRIPT");
 
-    // python313.zip ships only the aarch64 sysconfig module; reuse it on every ABI
-    // so 32-bit ARM and x86 devices don't die with "No module named '_sysconfigdata__android_...'".
-    setenv("_PYTHON_SYSCONFIGDATA_NAME", "_sysconfigdata__android_aarch64-linux-android", 0);
+    // Select the sysconfig module that matches the native process.  Reusing the
+    // aarch64 module on a 32-bit process makes Python report the wrong compiler,
+    // pointer size and extension suffix, which breaks yt-dlp imports on v7a.
+    if (getenv("_PYTHON_SYSCONFIGDATA_NAME") == NULL) {
+#if defined(__aarch64__)
+        setenv("_PYTHON_SYSCONFIGDATA_NAME", "_sysconfigdata__android_aarch64-linux-android", 1);
+#elif defined(__arm__)
+        setenv("_PYTHON_SYSCONFIGDATA_NAME", "_sysconfigdata__android_arm-linux-androideabi", 1);
+#elif defined(__i386__)
+        setenv("_PYTHON_SYSCONFIGDATA_NAME", "_sysconfigdata__android_i686-linux-android", 1);
+#elif defined(__x86_64__)
+        setenv("_PYTHON_SYSCONFIGDATA_NAME", "_sysconfigdata__android_x86_64-linux-android", 1);
+#endif
+    }
 
     // Use a hardcoded fallback if env var is missing
     if (!python_lib || strlen(python_lib) == 0) {

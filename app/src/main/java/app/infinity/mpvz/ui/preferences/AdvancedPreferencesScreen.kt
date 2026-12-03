@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -1113,7 +1113,7 @@ object AdvancedPreferencesScreen : Screen {
 
                     SafeClipboard.copyPlainText(
                       context = context,
-                      label = "Mpv∞_logs",
+                      label = "AmirrezaMPV_logs",
                       text = CrashActivity.concatLogs(deviceInfo, null, logcat),
                     )
                     CrashActivity.shareLogs(deviceInfo, null, logcat, activity)

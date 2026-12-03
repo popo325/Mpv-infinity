@@ -453,20 +453,20 @@ def main() -> None:
             motion_path, enabled=downsample_antialias_enabled
         )
     except (OSError, ValueError) as exc:
-        raise SystemExit(f"Mpv-infinity Pinned source/analysis verification failed: {exc}") from exc
+        raise SystemExit(f"AmirrezaMPV Pinned source/analysis verification failed: {exc}") from exc
     if downsample_antialias_enabled:
         print(
-            "Applied bounded Mpv-infinity motion-analysis downsample antialiasing"
+            "Applied bounded AmirrezaMPV motion-analysis downsample antialiasing"
             if downsample_patch_applied
-            else "Bounded Mpv-infinity motion-analysis downsample antialiasing already present"
+            else "Bounded AmirrezaMPV motion-analysis downsample antialiasing already present"
         )
     else:
-        print("Mpv-infinity analysis-downsample antialias patch disabled; preserving pinned motion shader")
+        print("AmirrezaMPV analysis-downsample antialias patch disabled; preserving pinned motion shader")
 
     try:
         paired_color_mask_applied = apply_motion_paired_color_mask_patch(motion_path)
     except (OSError, ValueError) as exc:
-        raise SystemExit(f"Mpv-infinity paired-color mask verification failed: {exc}") from exc
+        raise SystemExit(f"AmirrezaMPV paired-color mask verification failed: {exc}") from exc
     print(
         "Applied selective paired-color mismatch mask"
         if paired_color_mask_applied
@@ -478,7 +478,7 @@ def main() -> None:
             mpv_dir / "audio/out/ao_audiotrack.c"
         )
     except (OSError, ValueError) as exc:
-        raise SystemExit(f"Mpv-infinity AudioTrack device routing failed: {exc}") from exc
+        raise SystemExit(f"AmirrezaMPV AudioTrack device routing failed: {exc}") from exc
     print(
         "Applied AudioTrack preferred-device routing"
         if audiotrack_device_applied
@@ -598,7 +598,7 @@ def main() -> None:
     print(
         f"Validated native Pinned GPU MEMC and Android MediaCodec/Vulkan mapping in {mpv_dir}; "
         f"kept SPIR-V optimization enabled and applied Android Vulkan synchronization and "
-        f"swapchain stability fixes in {libplacebo_dir}. Mpv-infinity analysis-downsample antialias "
+        f"swapchain stability fixes in {libplacebo_dir}. AmirrezaMPV analysis-downsample antialias "
         f"candidate {'enabled' if downsample_antialias_enabled else 'disabled'}; 480px cap unchanged."
     )
 

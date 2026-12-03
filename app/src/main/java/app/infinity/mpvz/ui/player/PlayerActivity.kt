@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -249,7 +249,11 @@ class PlayerActivity :
   private val nativeEngine by lazy {
     NativeMedia3Engine(
       context = this,
-      enableMedia3Flow = decoderPreferences.mpvFlowFrameInterpolation.get(),
+      enableMedia3Flow =
+        RendererBackendPolicy.shouldEnableFrameInterpolation(
+          requested = decoderPreferences.mpvFlowFrameInterpolation.get(),
+          processIs64Bit = android.os.Process.is64Bit(),
+        ),
       media3FlowTargetFps = decoderPreferences.mpvFlowTargetFps.get(),
       media3FlowQuality = decoderPreferences.mpvFlowQuality.get(),
       media3FlowComputeApi = decoderPreferences.mpvFlowComputeApi.get(),
@@ -1156,7 +1160,7 @@ class PlayerActivity :
     }
 
     Log.w(
-      "Mpv∞-PlayerActivity",
+      "AmirrezaMPV-PlayerActivity",
       "Native ${fallbackKind.name.lowercase()} failure; switching this item to MPV " +
         "(code=${error.errorCodeName},renderer=${rendererFailure?.rendererName ?: "unknown"}," +
         "format=${rendererFailure?.rendererFormat?.sampleMimeType ?: "unknown"})",
@@ -1616,7 +1620,7 @@ class PlayerActivity :
     startWatchStatsTicker()
     requestAudioOpenFromMini(intent)
     Log.i(
-      "Mpv∞-BuildIdentity",
+      "AmirrezaMPV-BuildIdentity",
       BuildIdentityDiagnostic.startupLine(
         gitSha = BuildConfig.GIT_SHA,
         versionName = BuildConfig.VERSION_NAME,
@@ -11885,7 +11889,7 @@ class PlayerActivity :
     /**
      * General tag for logging from PlayerActivity.
      */
-    const val TAG = "Mpv∞"
+    const val TAG = "AmirrezaMPV"
 
     const val EXTRA_PREPARED_PLAYBACK_QUEUE = "prepared_playback_queue"
     const val EXTRA_PREPARED_PLAYBACK_TOKEN = "prepared_playback_token"

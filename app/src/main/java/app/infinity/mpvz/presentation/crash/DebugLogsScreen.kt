@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -360,7 +360,7 @@ internal fun DebugLogsScreen(onNavigateBack: () -> Unit) {
                   menuExpanded = false
                   SafeClipboard.copyPlainText(
                     context = context,
-                    label = "Mpv∞_debug_logs",
+                    label = "AmirrezaMPV_debug_logs",
                     text = visibleText(),
                   )
                 },
@@ -484,13 +484,13 @@ internal fun DebugLogsScreen(onNavigateBack: () -> Unit) {
           !hasLoadedOnce && sourceEntries.isEmpty() -> {
             DebugLogMessageState(
               title = "Loading logs…",
-              message = "Reading the current Mpv∞ process logcat.",
+              message = "Reading the current AmirrezaMPV process logcat.",
             )
           }
           readError != null && sourceEntries.isEmpty() -> {
             DebugLogMessageState(
               title = "Unable to read logs",
-              message = "Android did not return the app logcat. Mpv∞ will keep retrying automatically.\n\n${readError.orEmpty()}",
+              message = "Android did not return the app logcat. AmirrezaMPV will keep retrying automatically.\n\n${readError.orEmpty()}",
               isError = true,
             )
           }
@@ -504,7 +504,7 @@ internal fun DebugLogsScreen(onNavigateBack: () -> Unit) {
                 } else if (isPaused) {
                   "Resume to see the latest captured entries."
                 } else {
-                  "Use Mpv∞ normally and new app logs will appear here."
+                  "Use AmirrezaMPV normally and new app logs will appear here."
                 },
             )
           }
@@ -534,7 +534,7 @@ internal fun DebugLogsScreen(onNavigateBack: () -> Unit) {
                   onCopy = {
                     SafeClipboard.copyPlainText(
                       context = context,
-                      label = "Mpv∞_log_entry",
+                      label = "AmirrezaMPV_log_entry",
                       text = formatDebugLogEntry(entry),
                     )
                   },
@@ -750,11 +750,11 @@ private fun exportDebugLogs(
   if (text.isBlank()) return
 
   val exportDirectory = File(context.cacheDir, "shared_logs").apply { mkdirs() }
-  val file = File(exportDirectory, "Mpv∞-debug-${System.currentTimeMillis()}.txt")
+  val file = File(exportDirectory, "AmirrezaMPV-debug-${System.currentTimeMillis()}.txt")
   file.writeText(text)
 
   exportDirectory
-    .listFiles { candidate -> candidate.isFile && candidate.name.startsWith("Mpv∞-debug-") }
+    .listFiles { candidate -> candidate.isFile && candidate.name.startsWith("AmirrezaMPV-debug-") }
     ?.sortedByDescending(File::lastModified)
     ?.drop(5)
     ?.forEach { candidate -> candidate.delete() }
@@ -785,7 +785,7 @@ private fun saveDebugLogFileToTree(
       treeUri,
       DocumentsContract.getTreeDocumentId(treeUri),
     )
-  val fileName = "Mpv∞-${mode.fileNamePrefix}-${System.currentTimeMillis()}.txt"
+  val fileName = "AmirrezaMPV-${mode.fileNamePrefix}-${System.currentTimeMillis()}.txt"
   val documentUri =
     DocumentsContract.createDocument(resolver, directoryUri, "text/plain", fileName)
       ?: throw IOException("The selected folder did not create a log file")

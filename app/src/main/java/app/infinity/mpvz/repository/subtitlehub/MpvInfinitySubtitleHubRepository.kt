@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -105,7 +105,7 @@ class MpvInfinitySubtitleHubRepository(
       } catch (e: CancellationException) {
         throw e
       } catch (e: Exception) {
-        Log.e(TAG, "Mpv∞ SubtitleHub search failed", e)
+        Log.e(TAG, "AmirrezaMPV SubtitleHub search failed", e)
         Result.failure(e)
       }
     }
@@ -142,7 +142,7 @@ class MpvInfinitySubtitleHubRepository(
           Result.success(fileStore.save(readBoundedSubtitleResponse(response.body), subtitle, mediaTitle))
         }
       } catch (e: Exception) {
-        Log.e(TAG, "Mpv∞ SubtitleHub download failed", e)
+        Log.e(TAG, "AmirrezaMPV SubtitleHub download failed", e)
         Result.failure(e)
       }
     }
@@ -855,7 +855,7 @@ class MpvInfinitySubtitleHubRepository(
     }
 
   private companion object {
-    const val TAG = "Mpv∞SubtitleHub"
+    const val TAG = "AmirrezaMPVSubtitleHub"
     const val MAX_CONCURRENT_PROVIDER_REQUESTS = 4
     const val USER_AGENT =
       "Mozilla/5.0 (Linux; Android 14; MpvInfinity) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Mobile Safari/537.36"

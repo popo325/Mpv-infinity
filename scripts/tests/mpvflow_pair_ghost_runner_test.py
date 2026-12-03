@@ -2,7 +2,7 @@
 """Check lavapipe discovery without depending on the host Vulkan installation.
 
 SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
-Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code. See LICENSE for terms.
+Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code. See LICENSE for terms.
 """
 import importlib.util
 import unittest

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -73,6 +73,8 @@ import kotlin.math.roundToInt
 
 private const val NETWORK_THUMBNAIL_FAILURE_RETRY_MS = 30_000L
 private const val METADATA_POSTER_FAILURE_RETRY_MS = 5 * 60_000L
+private const val MAX_METADATA_CACHE_ENTRIES = 512
+private const val MAX_FAILURE_CACHE_ENTRIES = 1024
 private const val MAX_NETWORK_FRAME_THUMBNAIL_FILE_SIZE = 4L * 1024L * 1024L * 1024L
 private const val CINEMETA_CATALOG_URL = "https://v3-cinemeta.strem.io/catalog"
 
@@ -279,6 +281,13 @@ class ThumbnailRepository(
     video.path, video.uri.toString(), video.size, video.dateModified, video.duration,
   )
 
+  private fun trimEntryCache(cache: ConcurrentHashMap<String, *>, maximum: Int) {
+    while (cache.size > maximum) {
+      val key = cache.keys.firstOrNull() ?: return
+      cache.remove(key)
+    }
+  }
+
   private suspend fun retainVideoPreview(video: Video, bitmap: Bitmap) = retainPreview(previewKey(video), bitmap)
 
   private suspend fun retainPreview(key: String, bitmap: Bitmap) {
@@ -305,6 +314,9 @@ class ThumbnailRepository(
     diskVideoBaseKeyCache.clear()
     localMetadataCache.clear()
     networkThumbnailFailedAt.clear()
+    metadataPosterFailedAt.clear()
+    metadataPosterUrls.clear()
+    rotationCache.clear()
 
     synchronized(memoryCache) {
       memoryCache.evictAll()
@@ -540,6 +552,7 @@ class ThumbnailRepository(
 
     val resolved = ResolvedMetadata(size, dateModified, duration)
     localMetadataCache[source] = resolved
+    trimEntryCache(localMetadataCache, MAX_METADATA_CACHE_ENTRIES)
     return resolved
   }
 
@@ -583,7 +596,9 @@ class ThumbnailRepository(
         ?.let { artwork -> "|art:${artwork.name}:${artwork.length()}:${artwork.lastModified()}" }
         .orEmpty()
     val resolvedKey = "$baseKey$artworkSignature"
-    return diskVideoBaseKeyCache.putIfAbsent(baseKey, resolvedKey) ?: resolvedKey
+    val cached = diskVideoBaseKeyCache.putIfAbsent(baseKey, resolvedKey) ?: resolvedKey
+    trimEntryCache(diskVideoBaseKeyCache, MAX_METADATA_CACHE_ENTRIES)
+    return cached
   }
 
   private suspend fun generateLocalThumbnail(
@@ -701,7 +716,10 @@ class ThumbnailRepository(
           val rotation = pendingRotation.await()
           // A failed probe (0 on error) isn't a real answer: don't pin it, so a
           // later thumbnail request re-probes once the source is readable again.
-          if (rotation != 0) rotationCache[video.uri.toString()] = pendingRotation
+          if (rotation != 0) {
+            rotationCache[video.uri.toString()] = pendingRotation
+            trimEntryCache(rotationCache, MAX_METADATA_CACHE_ENTRIES)
+          }
           else rotationCache.remove(video.uri.toString(), pendingRotation)
           rotation
         }.await()
@@ -1341,6 +1359,7 @@ class ThumbnailRepository(
     if (bitmap == null) {
       android.util.Log.w("ThumbnailRepository", "All strategies failed for network path $path")
       networkThumbnailFailedAt[identity] = SystemClock.elapsedRealtime()
+      trimEntryCache(networkThumbnailFailedAt, MAX_FAILURE_CACHE_ENTRIES)
       return null
     }
 
@@ -1437,18 +1456,18 @@ class ThumbnailRepository(
             }.getOrNull()
           }
         }
-        if (resolved == null) metadataPosterFailedAt[cacheKey] = SystemClock.elapsedRealtime()
+        if (resolved == null) {
+          metadataPosterFailedAt[cacheKey] = SystemClock.elapsedRealtime()
+          trimEntryCache(metadataPosterFailedAt, MAX_FAILURE_CACHE_ENTRIES)
+        }
         resolved
       } ?: return@withContext null
       metadataPosterUrls[cacheKey] = posterUrl
-      runCatching {
-        val request = Request.Builder().url(posterUrl).header("Accept", "image/*").build()
-        metadataPosterClient.newCall(request).execute().use { response ->
-          if (!response.isSuccessful) return@runCatching null
-          val bytes = response.body.bytes()
-          BitmapFactory.decodeByteArray(bytes, 0, bytes.size)?.let { scaleBitmap(it, widthPx, heightPx) }
-        }
-      }.getOrNull()
+      trimEntryCache(metadataPosterUrls, MAX_METADATA_CACHE_ENTRIES)
+      // Keep metadata artwork on the same bounded, sampled path as other HTTP
+      // thumbnails.  An unbounded body read used to allow an oversized poster
+      // response and briefly held both the full byte array and full bitmap.
+      fetchHttpImage(posterUrl, widthPx, heightPx)
     }
 
   private suspend fun getKitsuPoster(titles: List<String>, normalized: (String) -> String): String? {
@@ -1498,8 +1517,14 @@ class ThumbnailRepository(
         }
       }.firstOrNull { it.isNotBlank() }
     }.getOrNull()
-    if (resolved == null) metadataPosterFailedAt[cacheKey] = SystemClock.elapsedRealtime()
-    if (resolved != null) metadataPosterUrls[cacheKey] = resolved
+    if (resolved == null) {
+      metadataPosterFailedAt[cacheKey] = SystemClock.elapsedRealtime()
+      trimEntryCache(metadataPosterFailedAt, MAX_FAILURE_CACHE_ENTRIES)
+    }
+    if (resolved != null) {
+      metadataPosterUrls[cacheKey] = resolved
+      trimEntryCache(metadataPosterUrls, MAX_METADATA_CACHE_ENTRIES)
+    }
     return resolved
   }
 

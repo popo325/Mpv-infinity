@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -12,7 +12,6 @@ import android.media.MediaExtractor
 import android.media.MediaFormat
 import android.media.MediaMuxer
 import android.net.Uri
-import android.os.Build
 import android.util.Log
 import app.infinity.mpvz.network.AndroidCookieJar
 import app.infinity.mpvz.preferences.YtdlPreferences
@@ -369,16 +368,9 @@ class YtdlpDownloadEngine(
 
   /** Returns the ABI-matched FFmpeg executable from Android's executable native library directory. */
   private fun ensureFfmpeg(): File? {
-    val abi = Build.SUPPORTED_ABIS.firstOrNull { supportedAbi ->
-      supportedAbi == "arm64-v8a"
-    } ?: return null
-    val nativeDirectory = File(context.applicationInfo.nativeLibraryDir)
-    val executable = File(nativeDirectory, "libffmpeg_exec.so")
-    return executable.takeIf { it.isFile && it.length() > 0L && it.canExecute() }
-      ?: run {
-        Log.w(TAG, "Bundled ffmpeg is unavailable for $abi at ${executable.absolutePath}")
-        null
-      }
+    // The standalone executable was arm64-only and is intentionally not
+    // shipped in the 32-bit build. Let the caller use Android's muxer path.
+    return null
   }
 
   private fun startProcess(command: List<String>, ffmpegDirectory: File?): Process {

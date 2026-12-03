@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify the exact Pinned MEMC source pair used by the Mpv-infinity 645 test."""
+"""Verify the exact Pinned MEMC source pair used by the AmirrezaMPV 645 test."""
 from __future__ import annotations
 
 import hashlib
@@ -43,7 +43,7 @@ def verify_mpv_source(mpv_dir: Path) -> bool:
     required = (motion_path, header_path, vo_path, android_context_path)
     missing = [str(path) for path in required if not path.is_file()]
     if missing:
-        raise ValueError("Mpv-infinity Pinned source is missing required files: " + ", ".join(missing))
+        raise ValueError("AmirrezaMPV Pinned source is missing required files: " + ", ".join(missing))
 
     if (root / ".git").exists():
         result = subprocess.run(
@@ -61,7 +61,7 @@ def verify_mpv_source(mpv_dir: Path) -> bool:
     motion = motion_path.read_text(encoding="utf-8")
     if PAIRED_COLOR_MASK_MARKER in motion or PAIRED_COLOR_MASK_SUPPORT in motion:
         if not has_paired_color_mask(motion):
-            raise ValueError("Mpv-infinity paired-color mask marker/source mismatch")
+            raise ValueError("AmirrezaMPV paired-color mask marker/source mismatch")
         motion = unpatch_paired_color_mask(motion)
     motion_hash = hashlib.sha256(motion.encode("utf-8")).hexdigest()
     if motion_hash == MOTION_SHA256:
@@ -69,7 +69,7 @@ def verify_mpv_source(mpv_dir: Path) -> bool:
     elif motion_hash == MOTION_ANTIALIAS_SHA256 and has_antialias_filter(motion):
         antialias_patched = True
     else:
-        raise ValueError(f"Unexpected Mpv-infinity Pinned motion source hash for {motion_path.name}: {motion_hash}")
+        raise ValueError(f"Unexpected AmirrezaMPV Pinned motion source hash for {motion_path.name}: {motion_hash}")
 
     header_hash = _sha256(header_path)
     if header_hash != MOTION_HEADER_SHA256:

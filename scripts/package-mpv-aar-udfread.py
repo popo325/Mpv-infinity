@@ -9,10 +9,7 @@ import tempfile
 import zipfile
 
 ABI_ARCH = {
-    "arm64-v8a": "arm64",
     "armeabi-v7a": "armv7l",
-    "x86": "x86",
-    "x86_64": "x86_64",
 }
 LIBRARY_NAME = "libudfread.so"
 

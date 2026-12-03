@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -86,7 +86,7 @@ value class NetworkPath private constructor(
 object NetworkPlaybackUri {
   /** ASCII-only scheme; URI schemes cannot contain the product's infinity symbol. */
   const val SCHEME = "mpvinfinity-network"
-  private const val LEGACY_SCHEME = "Mpv∞-network"
+  private const val LEGACY_SCHEME = "AmirrezaMPV-network"
 
   data class Reference(
     val connectionId: Long,

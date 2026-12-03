@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-  <string name="app_name" translatable="false">Mpv∞</string>
+  <string name="app_name" translatable="false">AmirrezaMPV</string>
   <string name="generic_reset">மீட்டமை</string>
   <string name="generic_share">பகிர்</string>
   <string name="generic_confirm">உறுதிப்படுத்து</string>
@@ -28,7 +28,7 @@
   <string name="pref_appearance_amoled_mode_title">AMOLED Black பயன்முறை</string>
   <string name="pref_appearance_amoled_mode_summary">பயன்படுத்து pure black பின்னணி க்காக இருள் themes</string>
   <string name="pref_appearance_system_font_title">பயன்படுத்து கணினி எழுத்துரு</string>
-  <string name="pref_appearance_system_font_summary">பயன்படுத்து Android கணினி typeface across Mpv∞ பதிலாக இன் Google Sans Flex</string>
+  <string name="pref_appearance_system_font_summary">பயன்படுத்து Android கணினி typeface across AmirrezaMPV பதிலாக இன் Google Sans Flex</string>
   <string name="pref_appearance_material_you_title">Material நீங்கள்</string>
   <string name="pref_appearance_material_you_summary">இயக்கு இயங்கும் வண்ணங்கள்</string>
   <string name="pref_appearance_material_you_summary_disabled">மட்டும் கிடைக்கிறது இயக்கம் Android 12 மற்றும் மேலே</string>
@@ -401,7 +401,7 @@
   <string name="pref_app_language_title">மொழி</string>
   <string name="pref_app_language_system_default">கணினி இயல்புநிலை</string>
   <string name="pref_app_language_restart_title">மறுதொடக்கம் தேவை</string>
-  <string name="pref_app_language_restart_message">Restart Mpv∞ க்கு பயன்படுத்து புதிய மொழி.</string>
+  <string name="pref_app_language_restart_message">Restart AmirrezaMPV க்கு பயன்படுத்து புதிய மொழி.</string>
   <string name="pref_app_language_restart_now">இப்போது மறுதொடங்கு</string>
   <string name="pref_advanced_mpv_conf_storage_location">Pick configuration சேமிப்பிடம் location</string>
   <string name="pref_advanced_mpv_conf">திருத்து mpv.உள்ளமைவு</string>
@@ -669,7 +669,7 @@
   <string name="notification_repeat_all">Repeat அனைத்தும்</string>
   <string name="notification_chapter_counter">அத்தியாயம் %1$d இன் %2$d</string>
   <string name="notification_permission_denied">Notification அனுமதி ஆகும் தேவை க்காக பின்னணி இயக்கம் கட்டுப்பாடுகள்.</string>
-  <string name="notification_permission_disabled">Notifications ஆகும் முடக்கப்பட்டது க்காக Mpv∞. இயக்கு them க்கு காட்டு இயக்கம் கட்டுப்பாடுகள்.</string>
+  <string name="notification_permission_disabled">Notifications ஆகும் முடக்கப்பட்டது க்காக AmirrezaMPV. இயக்கு them க்கு காட்டு இயக்கம் கட்டுப்பாடுகள்.</string>
   <string name="notification_disabled_in_advanced_settings">இயக்கு notifications இல் மேம்பட்டது அமைப்புகள் க்கு பயன்படுத்து பின்னணி இயக்கம்.</string>
   <string name="pref_advanced_notification_style">Notification பாணி</string>
   <string name="pref_player_use_precise_seeking">பயன்படுத்து precise seeking</string>
@@ -1309,7 +1309,7 @@
   <string name="storage_permission_needed_desc">Grant சேமிப்பிடம் access க்கு உலாவு மற்றும் இயக்கு உங்கள் media.</string>
   <string name="storage_permission_grant">அணுகலை வழங்கு</string>
   <string name="pref_player_web_stream_links_title">திற streaming site இணைப்புகள்</string>
-  <string name="pref_player_web_stream_links_summary">Offer Mpv∞ க்காக YouTube, Vimeo, Twitch, Odysee, மற்றும் Bilibili இணைப்புகள். Turn முடக்கம் க்கு let their own apps handle them.</string>
+  <string name="pref_player_web_stream_links_summary">Offer AmirrezaMPV க்காக YouTube, Vimeo, Twitch, Odysee, மற்றும் Bilibili இணைப்புகள். Turn முடக்கம் க்கு let their own apps handle them.</string>
   <string name="player_unknown_video">தெரியாத வீடியோ</string>
   <string name="ui_logcat">விருப்பம்: Logcat:</string>
   <string name="ui_home">முகப்பு</string>
@@ -1483,13 +1483,13 @@
   <string name="ui_allow_access">விருப்பம்: ALLOW ACCESS</string>
   <string name="ui_why_do_i_see_this">Why do I see இந்த?</string>
   <string name="ui_why_this_permission_is_needed">Why இந்த permission ஆகும் needed</string>
-  <string name="ui_mpv_infinity_needs_access_to_your_video_files_to_provide_its_core_funct">Mpv∞ needs access க்கு உங்கள் வீடியோ கோப்புகள் க்கு provide its core functionality as ஒரு media பிளேயர்.</string>
+  <string name="ui_mpv_infinity_needs_access_to_your_video_files_to_provide_its_core_funct">AmirrezaMPV needs access க்கு உங்கள் வீடியோ கோப்புகள் க்கு provide its core functionality as ஒரு media பிளேயர்.</string>
   <string name="ui_the_permission_is_used_exclusively_for">permission ஆகும் used exclusively க்காக:</string>
   <string name="ui_discovering_and_displaying_your_video_files_n_playing_media_cont">• Discovering மற்றும் displaying உங்கள் வீடியோ கோப்புகள்\n• இயக்கப்படுகிறது media content\n• ஏற்றுகிறது வசன வரி கோப்புகள்</string>
-  <string name="ui_mpv_infinity_has_always_required_storage_access_permission_as_it_s_esse">Mpv∞ has always தேவை சேமிப்பிடம் access permission as it\'s essential க்காக app க்கு find அனைத்தும் media மற்றும் வசன வரி கோப்புகள் இயக்கம் உங்கள் device, including ones அந்த ஆகும் not supported by கணினி.</string>
+  <string name="ui_mpv_infinity_has_always_required_storage_access_permission_as_it_s_esse">AmirrezaMPV has always தேவை சேமிப்பிடம் access permission as it\'s essential க்காக app க்கு find அனைத்தும் media மற்றும் வசன வரி கோப்புகள் இயக்கம் உங்கள் device, including ones அந்த ஆகும் not supported by கணினி.</string>
   <string name="ui_however_due_to_a_change_in_security_policy_apps_built_for_androi">However, due க்கு ஒரு change இல் security policy, apps built க்காக Android 11 மற்றும் above now require additional permission க்கு continue accessing same.</string>
   <string name="ui_please_know_that_this_permission_is_only_used_for_the_auto_disco">தயவுசெய்து know அந்த இந்த permission ஆகும் மட்டும் used க்காக தானியங்கு-discovery இன் media/வசன வரி கோப்புகள் இயக்கம் உங்கள் device மற்றும் க்கும் not allow us க்கு access private data கோப்புகள் stored by மற்றவை apps இல் any way.</string>
-  <string name="ui_mpv_infinity_is_an_open_source_project_you_can_review_the_source_code_a">Mpv∞ ஆகும் ஒரு மூலம்-கிடைக்கிறது project. You முடியும் review மூலம் code மற்றும் verify how permissions ஆகும் used by visiting our GitHub repository at:</string>
+  <string name="ui_mpv_infinity_is_an_open_source_project_you_can_review_the_source_code_a">AmirrezaMPV ஆகும் ஒரு மூலம்-கிடைக்கிறது project. You முடியும் review மூலம் code மற்றும் verify how permissions ஆகும் used by visiting our GitHub repository at:</string>
   <string name="ui_be_rest_assured_your_privacy_is_our_utmost_priority_and_we_neith">Be rest assured, உங்கள் privacy ஆகும் our utmost priority, மற்றும் we neither access உங்கள் கோப்புகள் க்காக மற்றவை purposes nor transfer அல்லது store them க்கு our servers. They remain safe இயக்கம் உங்கள் device.</string>
   <string name="ui_app_permissions">விருப்பம்: App Permissions</string>
   <string name="ui_permissions_setup_subtitle">உள்ளமை permissions க்கு இயக்கு core அம்சங்கள் மற்றும் media இயக்கம்.</string>
@@ -1588,7 +1588,7 @@
   <string name="ui_github">விருப்பம்: GitHub</string>
   <string name="ui_device_info">விருப்பம்: Device Info</string>
   <string name="ui_buy_me_a_coffee">Buy Me ஒரு Coffee</string>
-  <string name="ui_if_you_enjoy_mpv_infinity_consider_supporting_its_development_every_bit">விருப்பம்: If you enjoy Mpv∞, consider supporting its development. Every bit helps!</string>
+  <string name="ui_if_you_enjoy_mpv_infinity_consider_supporting_its_development_every_bit">விருப்பம்: If you enjoy AmirrezaMPV, consider supporting its development. Every bit helps!</string>
   <string name="ui_support_link">விருப்பம்: UPI ID</string>
   <string name="ui_zhinfinity_github">விருப்பம்: github.com/ZHINFINITY/Mpv-infinity</string>
   <string name="ui_visit_github">விருப்பம்: Send Love</string>
@@ -1598,7 +1598,7 @@
   <string name="ui_update_channel">புதுப்பி Channel</string>
   <string name="ui_stable_releases">நிலையான</string>
   <string name="ui_preview_builds">முன்னோட்டம் (Nightly)</string>
-  <string name="ui_preview_builds_summary">முன்னோட்டம் builds ஆகும் signed test versions published இருந்து latest Mpv∞ changes மற்றும் இருக்கலாம் be unstable.</string>
+  <string name="ui_preview_builds_summary">முன்னோட்டம் builds ஆகும் signed test versions published இருந்து latest AmirrezaMPV changes மற்றும் இருக்கலாம் be unstable.</string>
   <string name="update_whats_new">புதியது என்ன</string>
   <string name="update_no_release_notes">release notes provided இல்லை.</string>
   <string name="update_ready_to_install">Ready க்கு நிறுவு</string>
@@ -1609,7 +1609,7 @@
   <string name="update_unknown_size">தெரியாத அளவு</string>
   <string name="update_beta_build_format">விருப்பம்: Beta r%1$d</string>
   <string name="ui_beta_badge_suffix">விருப்பம்: \u0020(Beta)</string>
-  <string name="ui_core_open_source_dependencies_used_by_mpv_infinity">Core திற மூலம் dependencies used by Mpv∞.</string>
+  <string name="ui_core_open_source_dependencies_used_by_mpv_infinity">Core திற மூலம் dependencies used by AmirrezaMPV.</string>
   <string name="ui_copy_upi_id">நகலெடு UPI ID</string>
   <string name="ui_already_using_latest_version">Already using latest பதிப்பு</string>
   <string name="ui_support_link_copied">விருப்பம்: UPI ID copied!</string>
@@ -2064,7 +2064,7 @@
   <string name="seerr_approve">அனுமதி</string>
   <string name="seerr_decline">நிராகரி</string>
   <string name="seerr_delete">நீக்கு</string>
-  <string name="seerr_play_in_jellyfin">இயக்கு இல் Mpv∞</string>
+  <string name="seerr_play_in_jellyfin">இயக்கு இல் AmirrezaMPV</string>
   <string name="seerr_open_in_jellyfin">திற இல் Jellyfin</string>
   <string name="seerr_available_on_jellyfin">கிடைக்கிறது இல் நூலகம்</string>
   <string name="seerr_search_placeholder">தேடு Seerr க்காக திரைப்படங்கள், shows…</string>

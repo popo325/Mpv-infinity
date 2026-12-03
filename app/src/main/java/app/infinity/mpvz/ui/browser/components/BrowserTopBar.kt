@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0
  *
- * Copyright (c) 2026 ZHINFINITY. Mpv∞ Covered Code.
+ * Copyright (c) 2026 ZHINFINITY. AmirrezaMPV Covered Code.
  * See LICENSE for terms.
  */
 
@@ -281,7 +281,7 @@ private fun NormalTopBar(
       if (title == "∞") {
         // Keep the browser brand title on the same drawn infinity glyph as pull-to-refresh.
         InfinityLoadingIndicator(
-          modifier = titleModifier.semantics { contentDescription = "Mpv∞" },
+          modifier = titleModifier.semantics { contentDescription = "AmirrezaMPV" },
           size = 40.dp,
           animate = animateInfinityLogo,
         )

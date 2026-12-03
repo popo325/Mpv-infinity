@@ -249,13 +249,13 @@ def transform_source(source: str) -> tuple[str, bool]:
         elif has_legacy_paired_color_mask(source):
             source = unpatch_source(source)
         else:
-            raise ValueError("Mpv-infinity paired-color mask marker/source mismatch")
+            raise ValueError("AmirrezaMPV paired-color mask marker/source mismatch")
 
     if (
         PATCHED_SUPPORT in source
         or any(marker in source or block in source for marker, block in ARTIFACT_STRENGTH_VERSIONS)
     ):
-        raise ValueError("Mpv-infinity paired-color mask found without a valid resolver marker")
+        raise ValueError("AmirrezaMPV paired-color mask found without a valid resolver marker")
     if source.count(CONFLICT_WEIGHT) != 1 or source.count(PAIRED_ERROR_ANCHOR) != 1:
         raise ValueError("expected the exact active Pinned conflict-weight and paired-error mask")
     if (
@@ -268,7 +268,7 @@ def transform_source(source: str) -> tuple[str, bool]:
     patched = source.replace(ORIGINAL_BLOCK, PATCHED_BLOCK, 1)
     patched = patched.replace(FINAL_BLEND_ANCHOR, ARTIFACT_STRENGTH_BLOCK, 1)
     if not has_paired_color_mask(patched):
-        raise ValueError("Mpv-infinity selective contour resolver patch failed its postconditions")
+        raise ValueError("AmirrezaMPV selective contour resolver patch failed its postconditions")
     return patched, True
 
 
@@ -281,7 +281,7 @@ def unpatch_source(source: str) -> str:
         replacement = FINAL_BLEND_ANCHOR if marker in RESOLVER_ARTIFACT_STRENGTH_MARKERS else ""
         source = source.replace(strength_block, replacement, 1)
     elif not has_legacy_paired_color_mask(source):
-        raise ValueError("Mpv-infinity paired-color mask marker/source mismatch")
+        raise ValueError("AmirrezaMPV paired-color mask marker/source mismatch")
     unpatched = source.replace(PATCHED_BLOCK, ORIGINAL_BLOCK, 1)
     if (
         MARKER in unpatched
@@ -290,7 +290,7 @@ def unpatch_source(source: str) -> str:
         or unpatched.count(ORIGINAL_BLOCK) != 1
         or unpatched.count(FINAL_BLEND_ANCHOR) != 1
     ):
-        raise ValueError("Mpv-infinity paired-color mask could not be reversed cleanly")
+        raise ValueError("AmirrezaMPV paired-color mask could not be reversed cleanly")
     return unpatched
 
 
@@ -299,7 +299,7 @@ def strip_patch(path: Path) -> bool:
     source = path.read_text(encoding="utf-8")
     if MARKER not in source and PATCHED_SUPPORT not in source:
         if any(marker in source or block in source for marker, block in ARTIFACT_STRENGTH_VERSIONS):
-            raise ValueError("Mpv-infinity local contour resolver marker/source mismatch")
+            raise ValueError("AmirrezaMPV local contour resolver marker/source mismatch")
         return False
     path.write_text(unpatch_source(source), encoding="utf-8")
     return True
@@ -322,7 +322,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     changed = apply_patch(args.motion_source)
     print(
-        "Applied Mpv-infinity selective contour resolver"
+        "Applied AmirrezaMPV selective contour resolver"
         if changed
-        else "Mpv-infinity selective contour resolver is already applied"
+        else "AmirrezaMPV selective contour resolver is already applied"
     )
