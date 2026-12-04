@@ -33,6 +33,7 @@ import app.infinity.mpvz.utils.storage.FileTypeUtils
 import app.infinity.mpvz.utils.storage.FolderViewScanner
 import app.infinity.mpvz.utils.storage.TreeViewScanner
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -122,6 +123,9 @@ class FileSystemBrowserViewModel(
   private val _searchItems = MutableStateFlow<List<FileSystemItem>>(emptyList())
   private val searchPlaybackRefreshOwner = SearchPlaybackRefreshOwner()
   private var searchPlaybackJob: Job? = null
+  private val loadLock = Any()
+  private var currentLoadJob: Job? = null
+  private var currentLoadGeneration = 0L
 
   private data class PlaybackDisplayState(
     val progressByVideoId: Map<Long, Float>,
@@ -467,13 +471,19 @@ class FileSystemBrowserViewModel(
    * Main loading logic based on Fossify's getItems() and getRegularItemsOf()
    */
   private fun loadCurrentDirectory(forceFileSystemCheck: Boolean = false) {
-    viewModelScope.launch(Dispatchers.IO) {
+    val path = _currentPath.value
+    val generation = synchronized(loadLock) {
+      currentLoadJob?.cancel()
+      ++currentLoadGeneration
+    }
+    val job = viewModelScope.launch(Dispatchers.IO) {
       _isLoading.value = true
       _error.value = null
       // Don't reset the flag here - let navigation handle it
 
       try {
-        val path = _currentPath.value
+        currentCoroutineContext().ensureActive()
+        if (!isCurrentLoad(generation, path)) return@launch
 
         // Special case: Show storage roots at the special marker
         // Similar to Fossify's StoragePickerDialog logic
@@ -481,6 +491,8 @@ class FileSystemBrowserViewModel(
           Log.d(TAG, "Loading storage roots")
           _breadcrumbs.value = emptyList()
           val roots = MediaFileRepository.getStorageRoots(getApplication(), forceFileSystemCheck)
+          currentCoroutineContext().ensureActive()
+          if (!isCurrentLoad(generation, path)) return@launch
           _unsortedItems.value = roots
           _videoFilesWithPlayback.value = emptyMap()
           _newVideoIds.value = emptySet()
@@ -503,6 +515,7 @@ class FileSystemBrowserViewModel(
               useFastCount = true,
               forceFileSystemCheck = forceFileSystemCheck,
             ).onSuccess { items ->
+              if (!isCurrentLoad(generation, path)) return@onSuccess
               // Get previous count for this path
               val previousCount = itemCountByPath[path] ?: 0
 
@@ -557,11 +570,13 @@ class FileSystemBrowserViewModel(
                   items
                 }
 
+              if (!isCurrentLoad(generation, path)) return@onSuccess
               _unsortedItems.value = enrichedItems
 
               // Load playback info and NEW-state data for videos in the current tree view.
               applyPlaybackState(enrichedItems)
             }.onFailure { error ->
+              if (!isCurrentLoad(generation, path)) return@onFailure
               _error.value = error.message
               _unsortedItems.value = emptyList()
               _videoFilesWithPlayback.value = emptyMap()
@@ -570,7 +585,10 @@ class FileSystemBrowserViewModel(
               Log.e(TAG, "Error loading directory: $path", error)
             }
         }
+      } catch (e: CancellationException) {
+        throw e
       } catch (e: Exception) {
+        if (!isCurrentLoad(generation, path)) return@launch
         _error.value = e.message
         _unsortedItems.value = emptyList()
         _videoFilesWithPlayback.value = emptyMap()
@@ -578,10 +596,16 @@ class FileSystemBrowserViewModel(
         _watchedVideoIds.value = emptySet()
         Log.e(TAG, "Exception loading directory", e)
       } finally {
-        _isLoading.value = false
+        if (isCurrentLoad(generation, path)) _isLoading.value = false
       }
     }
+    synchronized(loadLock) { currentLoadJob = job }
   }
+
+  private fun isCurrentLoad(generation: Long, path: String): Boolean =
+    synchronized(loadLock) {
+      currentLoadGeneration == generation && _currentPath.value == path
+    }
 
   /**
    * Load playback progress information for video files

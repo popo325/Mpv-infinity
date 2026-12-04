@@ -5,6 +5,8 @@ import android.content.Context
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
+import android.os.Build
+import android.os.Process
 import android.os.SystemClock
 import android.provider.OpenableColumns
 import android.util.Log
@@ -261,6 +263,28 @@ private class NativeRendererTrackSelector(context: Context) : DefaultTrackSelect
   }
 }
 
+internal data class NativeLoadControlPolicy(
+  val minBufferMs: Int,
+  val maxBufferMs: Int,
+  val bufferForPlaybackMs: Int,
+  val bufferForPlaybackAfterRebufferMs: Int,
+  val targetBufferBytes: Int,
+  val stuckBufferingTimeoutMs: Long,
+)
+
+internal object NativeLoadControlPolicies {
+  fun forDevice(context: Context): NativeLoadControlPolicy {
+    val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+    val constrained = activityManager?.isLowRamDevice == true || (Build.VERSION.SDK_INT >= 23 && !Process.is64Bit())
+    return if (constrained) {
+      // Keep compressed samples bounded on Android 10/32-bit devices. Disk cache remains available.
+      NativeLoadControlPolicy(10_000, 60_000, 750, 2_000, 16 * 1024 * 1024, 60_000L)
+    } else {
+      NativeLoadControlPolicy(15_000, 90_000, 750, 2_000, 32 * 1024 * 1024, 60_000L)
+    }
+  }
+}
+
 /** A source-local Android Media3 playback engine. */
 class NativeMedia3Engine internal constructor(
   context: Context,
@@ -375,6 +399,7 @@ class NativeMedia3Engine internal constructor(
       DefaultDataSource.Factory(context.applicationContext),
       extractorsFactory,
     ).setSubtitleParserFactory(assSubtitleParserFactory)
+  private val loadControlPolicy = NativeLoadControlPolicies.forDevice(appContext)
   private val nativeTrackSelector = NativeRendererTrackSelector(appContext)
   private val player = playerFactoryForTesting?.invoke(appContext, nativeTrackSelector)
     ?: ExoPlayer.Builder(context.applicationContext)
@@ -382,23 +407,21 @@ class NativeMedia3Engine internal constructor(
     .setLoadControl(
       DefaultLoadControl.Builder()
         .setBufferDurationsMs(
-          // Bound startup buffering on 32-bit devices while retaining a useful network backstop.
-          15_000,
-          90_000,
-          750,
-          2_000,
+          loadControlPolicy.minBufferMs,
+          loadControlPolicy.maxBufferMs,
+          loadControlPolicy.bufferForPlaybackMs,
+          loadControlPolicy.bufferForPlaybackAfterRebufferMs,
         )
         .setBackBuffer(10_000, false)
         // Keep a bounded amount of compressed media buffered; the disk cache handles repeated
         // network reads without forcing a large memory buffer on 4K HDR devices.
-        .setTargetBufferBytes(32 * 1024 * 1024)
+        .setTargetBufferBytes(loadControlPolicy.targetBufferBytes)
         .setPrioritizeTimeOverSizeThresholds(true)
         .build(),
     )
-    // Xiaomi's 4K HDR decoder can report no loading progress while the SurfaceView and codec are
-    // being handed over from MPV. Disable this watchdog for Native; a real player/codec error is
-    // still delivered through Player.Listener.onPlayerError.
-    .setStuckBufferingDetectionTimeoutMs(Int.MAX_VALUE)
+    // Allow a bounded recovery signal instead of hanging forever; codec handoff errors still
+    // arrive through Player.Listener.onPlayerError and are not hidden by this timeout.
+    .setStuckBufferingDetectionTimeoutMs(loadControlPolicy.stuckBufferingTimeoutMs)
     .setMediaSourceFactory(mediaSourceFactory)
     .setRenderersFactory(createRenderersFactory())
     .build()
@@ -843,7 +866,11 @@ class NativeMedia3Engine internal constructor(
     )
     player.setHandleAudioBecomingNoisy(true)
     assHandler.init(player)
-    Log.i(logTag, "Native Media3 configured: stuckBufferingDetectionTimeoutMs=${Int.MAX_VALUE}")
+    Log.i(
+      logTag,
+      "Native Media3 configured: targetBufferBytes=${loadControlPolicy.targetBufferBytes} " +
+        "stuckBufferingDetectionTimeoutMs=${loadControlPolicy.stuckBufferingTimeoutMs}",
+    )
     // Large UHD/Dolby Vision files can take a long time to decode an exact frame after a seek.
     // Start at the nearest keyframe so the decoder can resume immediately and refill forward.
     player.setSeekParameters(SeekParameters.CLOSEST_SYNC)
