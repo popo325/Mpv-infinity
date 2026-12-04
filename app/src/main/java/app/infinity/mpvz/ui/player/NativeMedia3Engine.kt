@@ -269,7 +269,7 @@ internal data class NativeLoadControlPolicy(
   val bufferForPlaybackMs: Int,
   val bufferForPlaybackAfterRebufferMs: Int,
   val targetBufferBytes: Int,
-  val stuckBufferingTimeoutMs: Long,
+  val stuckBufferingTimeoutMs: Int,
 )
 
 internal object NativeLoadControlPolicies {
@@ -278,9 +278,9 @@ internal object NativeLoadControlPolicies {
     val constrained = activityManager?.isLowRamDevice == true || (Build.VERSION.SDK_INT >= 23 && !Process.is64Bit())
     return if (constrained) {
       // Keep compressed samples bounded on Android 10/32-bit devices. Disk cache remains available.
-      NativeLoadControlPolicy(10_000, 60_000, 750, 2_000, 16 * 1024 * 1024, 60_000L)
+      NativeLoadControlPolicy(10_000, 60_000, 750, 2_000, 16 * 1024 * 1024, 60_000)
     } else {
-      NativeLoadControlPolicy(15_000, 90_000, 750, 2_000, 32 * 1024 * 1024, 60_000L)
+      NativeLoadControlPolicy(15_000, 90_000, 750, 2_000, 32 * 1024 * 1024, 60_000)
     }
   }
 }
