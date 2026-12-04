@@ -38,6 +38,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.merge
 import kotlinx.coroutines.launch
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.json.Json
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import java.util.Locale
@@ -45,6 +48,17 @@ import java.util.Locale
 data class FolderWithNewCount(
   val folder: VideoFolder,
   val newVideoCount: Int = 0,
+)
+
+@Serializable
+private data class CachedVideoFolder(
+  val bucketId: String,
+  val name: String,
+  val path: String,
+  val videoCount: Int,
+  val totalSize: Long,
+  val totalDuration: Long,
+  val lastModified: Long,
 )
 
 class FolderListViewModel(
@@ -57,6 +71,7 @@ class FolderListViewModel(
   private val appearancePreferences: AppearancePreferences by inject()
   private val browserPreferences: app.infinity.mpvz.preferences.BrowserPreferences by inject()
   private val playbackStateRepository: PlaybackStateRepository by inject()
+  private val folderCacheJson = Json { ignoreUnknownKeys = true }
 
   private val _allVideoFolders = MutableStateFlow<List<VideoFolder>>(emptyList())
   private val _videoFolders = MutableStateFlow<List<VideoFolder>>(emptyList())
@@ -259,29 +274,34 @@ class FolderListViewModel(
       "_audio_${browserPreferences.includeAudioBrowser.get()}_${browserPreferences.minimumAudioDurationSeconds.get()}"
 
   private fun serializeFoldersToJson(folders: List<VideoFolder>): String {
-    // Simple JSON serialization
-    return folders.joinToString(separator = "|") { folder ->
-      "${folder.bucketId}::${folder.name}::${folder.path}::${folder.videoCount}::${folder.totalSize}::${folder.totalDuration}::${folder.lastModified}"
-    }
+    return folderCacheJson.encodeToString(
+      ListSerializer(CachedVideoFolder.serializer()),
+      folders.map { folder ->
+        CachedVideoFolder(
+          bucketId = folder.bucketId,
+          name = folder.name,
+          path = folder.path,
+          videoCount = folder.videoCount,
+          totalSize = folder.totalSize,
+          totalDuration = folder.totalDuration,
+          lastModified = folder.lastModified,
+        )
+      },
+    )
   }
 
   private fun parseFoldersFromJson(json: String): List<VideoFolder> =
     try {
-      json.split("|").mapNotNull { item ->
-        val parts = item.split("::")
-        if (parts.size == 7) {
-          VideoFolder(
-            bucketId = parts[0],
-            name = parts[1],
-            path = parts[2],
-            videoCount = parts[3].toIntOrNull() ?: 0,
-            totalSize = parts[4].toLongOrNull() ?: 0L,
-            totalDuration = parts[5].toLongOrNull() ?: 0L,
-            lastModified = parts[6].toLongOrNull() ?: 0L,
-          )
-        } else {
-          null
-        }
+      folderCacheJson.decodeFromString(ListSerializer(CachedVideoFolder.serializer()), json).map { folder ->
+        VideoFolder(
+          bucketId = folder.bucketId,
+          name = folder.name,
+          path = folder.path,
+          videoCount = folder.videoCount,
+          totalSize = folder.totalSize,
+          totalDuration = folder.totalDuration,
+          lastModified = folder.lastModified,
+        )
       }
     } catch (e: Exception) {
       Log.e(TAG, "Error parsing cached folders", e)

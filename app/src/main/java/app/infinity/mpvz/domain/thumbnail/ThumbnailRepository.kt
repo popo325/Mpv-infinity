@@ -40,6 +40,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -110,6 +111,7 @@ class ThumbnailRepository(
   )
   private val localMetadataCache = ConcurrentHashMap<String, ResolvedMetadata>()
   private val repositoryScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+  private var componentCallbacks: ComponentCallbacks2? = null
   private val rotationCache = ConcurrentHashMap<String, Deferred<Int>>()
   private val thumbnailRequests = ThumbnailRequestCoalescer<String, Bitmap?>(repositoryScope, ThumbnailCachePolicy.MaxConcurrentRequests)
   private val maxConcurrentFolders = 3
@@ -160,7 +162,7 @@ class ThumbnailRepository(
           ((value.byteCount.toLong() + 1023L) / 1024L).toInt().coerceAtLeast(1)
       }
 
-    context.applicationContext.registerComponentCallbacks(object : ComponentCallbacks2 {
+    componentCallbacks = object : ComponentCallbacks2 {
       override fun onTrimMemory(level: Int) {
         if (level == ComponentCallbacks2.TRIM_MEMORY_RUNNING_CRITICAL || level == ComponentCallbacks2.TRIM_MEMORY_COMPLETE) {
           synchronized(memoryCache) { memoryCache.evictAll() }
@@ -178,7 +180,19 @@ class ThumbnailRepository(
         synchronized(memoryCache) { memoryCache.evictAll() }
         synchronized(previewMemoryCache) { previewMemoryCache.evictAll() }
       }
-    })
+    }.also { context.applicationContext.registerComponentCallbacks(it) }
+  }
+
+  /** Clears memory and stops repository work when the application scope is being torn down. */
+  fun close() {
+    folderJobs.values.forEach { it.cancel() }
+    folderJobs.clear()
+    thumbnailRequests.cancelAll()
+    repositoryScope.cancel()
+    componentCallbacks?.let { context.applicationContext.unregisterComponentCallbacks(it) }
+    componentCallbacks = null
+    synchronized(memoryCache) { memoryCache.evictAll() }
+    synchronized(previewMemoryCache) { previewMemoryCache.evictAll() }
   }
 
   suspend fun getThumbnail(

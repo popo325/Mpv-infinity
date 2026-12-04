@@ -1122,11 +1122,18 @@ private fun SquigglySeekbar(
     if (isPaused || !useWavySeekbar) return@LaunchedEffect
 
     var lastFrameTime = withFrameMillis { it }
+    var lastPublishedFrameTime = lastFrameTime
+    var accumulatedPhase = phaseOffset
     while (isActive) {
       withFrameMillis { frameTimeMillis ->
         val deltaTime = (frameTimeMillis - lastFrameTime) / 1000f
-        phaseOffset += deltaTime * phaseSpeed
-        phaseOffset %= waveLength
+        accumulatedPhase = (accumulatedPhase + deltaTime * phaseSpeed) % waveLength
+        // The wave is intentionally drawn at 30Hz; publishing every display frame causes
+        // unnecessary Compose recompositions on low-end 32-bit devices without a visible gain.
+        if (frameTimeMillis - lastPublishedFrameTime >= 33L) {
+          phaseOffset = accumulatedPhase
+          lastPublishedFrameTime = frameTimeMillis
+        }
         lastFrameTime = frameTimeMillis
       }
     }
