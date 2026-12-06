@@ -52,6 +52,7 @@ import app.infinity.mpvz.ui.icons.Icons
 import app.infinity.mpvz.ui.theme.AppShapeScale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 
@@ -114,23 +115,19 @@ fun NetworkVideoCard(
   // Subscribe to ready-keys so folder-level prefetch also updates this card
   LaunchedEffect(thumbnailKey) {
     if (thumbnailKey == null) return@LaunchedEffect
-    thumbnailRepository.thumbnailReadyKeys
-      .collect { key ->
-        if (key == thumbnailKey) {
-          val loaded = withContext(Dispatchers.IO) {
-              thumbnailRepository.getThumbnailForNetworkPath(
-                path = file.path,
-                widthPx = thumbSizePx,
-                heightPx = thumbSizePx,
-                connection = connection,
-                fileSize = file.size,
-                mimeType = file.mimeType,
-                lastModified = file.lastModified,
-              )
-            }
-          if (loaded != null) thumbnail = loaded
-        }
-      }
+    thumbnailRepository.thumbnailReadyKeys.first { key -> key == thumbnailKey }
+    val loaded = withContext(Dispatchers.IO) {
+      thumbnailRepository.getThumbnailForNetworkPath(
+        path = file.path,
+        widthPx = thumbSizePx,
+        heightPx = thumbSizePx,
+        connection = connection,
+        fileSize = file.size,
+        mimeType = file.mimeType,
+        lastModified = file.lastModified,
+      )
+    }
+    if (loaded != null) thumbnail = loaded
   }
 
   // On-demand generation

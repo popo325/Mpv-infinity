@@ -256,7 +256,27 @@ data class NativeChapter(
   val startSeconds: Float,
 )
 
+internal object NativeDecoderPolicy {
+  fun isConstrained(context: Context): Boolean {
+    val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
+    return activityManager?.isLowRamDevice == true || (Build.VERSION.SDK_INT >= 23 && !Process.is64Bit())
+  }
+}
+
 private class NativeRendererTrackSelector(context: Context) : DefaultTrackSelector(context) {
+  init {
+    if (NativeDecoderPolicy.isConstrained(context)) {
+      // Avoid switching between MIME types or requiring a non-seamless decoder handoff on
+      // 32-bit/low-RAM devices. The normal decoder fallback remains enabled in the renderer.
+      setParameters(
+        buildUponParameters()
+          .setAllowVideoMixedMimeTypeAdaptiveness(false)
+          .setAllowVideoNonSeamlessAdaptiveness(false)
+          .build(),
+      )
+    }
+  }
+
   /** Re-run renderer mapping without replacing the user's audio, subtitle, or video parameters. */
   fun invalidateRendererEligibility() {
     invalidate(null)
@@ -404,6 +424,9 @@ class NativeMedia3Engine internal constructor(
   private val player = playerFactoryForTesting?.invoke(appContext, nativeTrackSelector)
     ?: ExoPlayer.Builder(context.applicationContext)
     .setTrackSelector(nativeTrackSelector)
+    // Let Android use a matching display cadence when it can do so seamlessly. On older
+    // Android 10 devices this is ignored by the platform and does not alter video timestamps.
+    .setVideoChangeFrameRateStrategy(C.VIDEO_CHANGE_FRAME_RATE_STRATEGY_ONLY_IF_SEAMLESS)
     .setLoadControl(
       DefaultLoadControl.Builder()
         .setBufferDurationsMs(

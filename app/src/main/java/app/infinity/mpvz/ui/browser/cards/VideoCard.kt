@@ -62,7 +62,7 @@ import app.infinity.mpvz.ui.icons.Icons
 import app.infinity.mpvz.ui.theme.AppShapeScale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.filter
-import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 import kotlin.math.roundToInt
@@ -286,19 +286,15 @@ fun VideoCard(
               else thumbnailRepository.getCachedThumbnail(video, resolvedThumbWidthPx, resolvedThumbHeightPx)
             }
             if (loaded != null) thumbnail = loaded
-          }
-          // Update thumbnail when the repository emits that this key became ready (folder prefetch or any other source).
-          LaunchedEffect(thumbnailRequestKey, allowThumbnailLoading) {
-            if (!allowThumbnailLoading) return@LaunchedEffect
-            thumbnailRepository.thumbnailReadyKeys
-              .filter { key -> thumbnailRepository.isThumbnailKeyForVideo(key, video) }
-              .flowOn(Dispatchers.IO)
-              .collect {
-                val loaded = withContext(Dispatchers.IO) {
-                  thumbnailRepository.getCachedThumbnail(video, resolvedThumbWidthPx, resolvedThumbHeightPx)
-                }
-                if (loaded != null) thumbnail = loaded
+            if (thumbnail == null) {
+              thumbnailRepository.thumbnailReadyKeys
+                .filter { key -> thumbnailRepository.isThumbnailKeyForVideo(key, video) }
+                .first()
+              val prefetched = withContext(Dispatchers.IO) {
+                thumbnailRepository.getCachedThumbnail(video, resolvedThumbWidthPx, resolvedThumbHeightPx)
               }
+              if (prefetched != null) thumbnail = prefetched
+            }
           }
 
           val thumbnailBitmap = remember(thumbnail) { thumbnail?.asImageBitmap() }
@@ -602,19 +598,15 @@ fun VideoCard(
               else thumbnailRepository.getCachedThumbnail(video, thumbWidthPx, thumbHeightPx)
             }
             if (loaded != null) thumbnail = loaded
-          }
-          // Update thumbnail when the repository emits that this key became ready (folder prefetch or any other source).
-          LaunchedEffect(thumbnailRequestKey, allowThumbnailLoading) {
-            if (!allowThumbnailLoading) return@LaunchedEffect
-            thumbnailRepository.thumbnailReadyKeys
-              .filter { key -> thumbnailRepository.isThumbnailKeyForVideo(key, video) }
-              .flowOn(Dispatchers.IO)
-              .collect {
-                val loaded = withContext(Dispatchers.IO) {
-                  thumbnailRepository.getCachedThumbnail(video, thumbWidthPx, thumbHeightPx)
-                }
-                if (loaded != null) thumbnail = loaded
+            if (thumbnail == null) {
+              thumbnailRepository.thumbnailReadyKeys
+                .filter { key -> thumbnailRepository.isThumbnailKeyForVideo(key, video) }
+                .first()
+              val prefetched = withContext(Dispatchers.IO) {
+                thumbnailRepository.getCachedThumbnail(video, thumbWidthPx, thumbHeightPx)
               }
+              if (prefetched != null) thumbnail = prefetched
+            }
           }
 
           val listThumbnailBitmap = remember(thumbnail) { thumbnail?.asImageBitmap() }

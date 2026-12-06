@@ -60,6 +60,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.selected
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
 import org.koin.compose.koinInject
 import kotlin.math.roundToInt
@@ -155,28 +156,6 @@ fun M3UVideoCard(
       }
 
     LaunchedEffect(thumbnailKey, showNetworkThumbnails) {
-      thumbnailRepository.thumbnailReadyKeys.filter { it == thumbnailKey }.collect {
-        thumbnail =
-          if (networkReference != null) {
-            thumbnailRepository.getThumbnailForNetworkSource(
-              connectionId = networkReference.connectionId,
-              path = networkReference.path.value,
-              widthPx = thumbWidthPx,
-              heightPx = thumbHeightPx,
-            )
-          } else if (isNetwork) {
-            thumbnailRepository.getThumbnailForNetworkPath(url, thumbWidthPx, thumbHeightPx)
-          } else {
-            thumbnailRepository.getThumbnailFromMemory(
-              actualVideo,
-              thumbWidthPx,
-              thumbHeightPx,
-            )
-          }
-      }
-    }
-
-    LaunchedEffect(thumbnailKey, showNetworkThumbnails) {
       if (thumbnail == null) {
         thumbnail =
           withContext(Dispatchers.IO) {
@@ -193,6 +172,23 @@ fun M3UVideoCard(
               thumbnailRepository.getThumbnail(actualVideo, thumbWidthPx, thumbHeightPx)
             }
           }
+      }
+      if (thumbnail == null) {
+        thumbnailRepository.thumbnailReadyKeys.filter { it == thumbnailKey }.first()
+        thumbnail = withContext(Dispatchers.IO) {
+          if (networkReference != null) {
+            thumbnailRepository.getThumbnailForNetworkSource(
+              connectionId = networkReference.connectionId,
+              path = networkReference.path.value,
+              widthPx = thumbWidthPx,
+              heightPx = thumbHeightPx,
+            )
+          } else if (isNetwork) {
+            thumbnailRepository.getThumbnailForNetworkPath(url, thumbWidthPx, thumbHeightPx)
+          } else {
+            thumbnailRepository.getThumbnailFromMemory(actualVideo, thumbWidthPx, thumbHeightPx)
+          }
+        }
       }
     }
   }
